@@ -2,7 +2,8 @@
  * Created by govind on 7/23/16.
  */
 
-import React, {Component, PropTypes} from 'react';
+import React, {Component} from 'react';
+import PropTypes from "prop-types";
 import { connect } from 'react-redux';
 
 import {itemLoad, itemUnload} from '../../actions/itemactions';

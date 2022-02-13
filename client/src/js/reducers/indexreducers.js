@@ -2,8 +2,8 @@
  * Created by govind on 7/27/16.
  */
 
-import { combineReducers } from 'redux';
-import update from 'react/lib/update';
+// import { combineReducers } from 'redux';
+// import update from 'react/lib/update';
 import Immutable, {List, Map} from 'immutable';
 
 import {INDEX_NAV, INDEX_LOAD, INDEX_UNLOAD, INDEX_SCROLL, INDEX_FAILURE, INDEX_REQUEST, INDEX_SUCCESS, INDEX_NEXT_MORE, INDEX_NEXT_SUCCESS} from '../actions/indexactions';

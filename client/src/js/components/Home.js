@@ -1,7 +1,8 @@
 /**
  * Created by govind on 7/16/16.
  */
-import React, {Component, PropTypes} from 'react';
+import React, {Component} from 'react';
+import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
 
 // import Notification from 'grommet/components/Notification';

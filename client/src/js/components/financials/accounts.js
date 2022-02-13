@@ -1,7 +1,8 @@
 /**
  * Created by govind on 9/9/18.
  */
-import React, {Component, PropTypes} from 'react';
+import React, {Component} from 'react';
+import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
 var HSFileUpload = require('../hsfileupload/hsfileupload');
 // import List from 'grommet/components/List';

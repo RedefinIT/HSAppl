@@ -2,11 +2,11 @@
  * Created by govind on 7/16/16.
  */
 
-var path = require('path')
-var webpack = require('webpack')
+const path = require('path')
+const webpack = require('webpack')
 
-var HtmlWebpackPlugin = require('html-webpack-plugin')
-var HTMLWebpackPluginConfig = new HtmlWebpackPlugin({
+const HtmlWebpackPlugin = require('html-webpack-plugin')
+const HTMLWebpackPluginConfig = new HtmlWebpackPlugin({
   template: __dirname + '/src/index.html',
   filename: 'index.html',
   inject: 'body'
@@ -21,23 +21,22 @@ module.exports = {
     filename: "index_bundle.js"
   },
   module: {
-    loaders: [
+    rules: [
       {
         test: /\.js$/,
         exclude: [/node_modules/, /semantic/],
-        loader: "babel-loader",
-        query: {
-          presets: ['es2015', 'react']
-        }
+        loader: "babel-loader"
       }
     ]
   },
   devServer: {
         compress: true,
-        disableHostCheck: true,   // That solved it
+        static: {
+          directory: path.join(__dirname, 'public'),
+        }
   },
 
-  plugins: [HTMLWebpackPluginConfig, webpack.HotModuleReplacementPlugin]
+  plugins: [HTMLWebpackPluginConfig, new webpack.HotModuleReplacementPlugin]
 };
 
 

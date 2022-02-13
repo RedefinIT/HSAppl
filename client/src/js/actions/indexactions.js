@@ -285,3 +285,6 @@ export function fetchSuccess(category, json) {
   };
 }
 
+export function showModal(category, json){
+
+}

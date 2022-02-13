@@ -8,14 +8,15 @@
  *  * @type {*|exports|module.exports}
  */
 
-import React, {Component, PropTypes} from 'react';
+import React, {Component} from 'react';
+import PropTypes from 'prop-types';
 
 import {indexNav} from '../actions/indexactions';
 
-var Link = require('react-router').Link;
-var HSFileUpload = require('./hsfileupload/hsfileupload');
+const Link = require('react-router').Link;
+const HSFileUpload = require('./hsfileupload/hsfileupload');
 
-var MENU_LABELS = {
+const MENU_LABELS = {
   home: 'Home',
   contacts: 'Contacts',
   assets: 'Assets',
@@ -104,7 +105,7 @@ class Main extends Component {
 
     console.log("Main: render: this.props.children: ", this.props.children);
 
-    var sidebar_className = "ui inverted left vertical sidebar menu " + this.state.sidebar;
+    let sidebar_className = "ui inverted left vertical sidebar menu " + this.state.sidebar;
 
     return (
       <div>
@@ -128,16 +129,22 @@ class Main extends Component {
             </div>
         <div className="pusher">
           <div className="full height">
-
         <div className="article">
-              <div className="ui masthead vertical segment">
-                <div className="ui blue inverted top attached demo menu segment" onClick={this.onMenuClick}>
-                 <a className="item">
-                 <i className="sidebar icon"></i>
-                 Menu
-                 </a>
-                </div>
+          <h3 className="ui header">
+            <div className="ui category search">
+              <div className="ui blue demo menu segment" onClick={this.onMenuClick}>
+                <a className="item">
+                  <i className="sidebar icon"></i>
+                  Menu
+                </a>
               </div>
+              <div className="ui icon input">
+                <input className="prompt" placeholder="Search ..." type="text"></input>
+                  <i className="search icon"></i>
+              </div>
+              <div class="results"></div>
+            </div>
+          </h3>
           <div className="ui blue inverted basic section">
             <div >
               <div className="ui breadcrumb">
@@ -147,21 +154,16 @@ class Main extends Component {
                 <i className="right angle icon divider"></i>
               </div>
             </div>
-              <div className="main ui left aligned container ">
+              <div >
                 <div>{this.props.children} </div>
               </div>
             </div>
-
           </div>
           </div>
           </div>
         </div>
-
     );
-
   }
-
-
 }
 ;
 

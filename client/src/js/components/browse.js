@@ -3,7 +3,8 @@
  */
 
 
-import React, {Component, PropTypes} from 'react';
+import React, {Component} from 'react';
+import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
 
 import {indexNav} from '../actions/indexactions';
@@ -34,7 +35,6 @@ class Browse extends Component {
   _onSearchClick (event) {
     console.log("Main: _onSearchClick: event: ", event.target);
     console.log("Main: _onSearchClick: this.state: ", this.state);
-
 
     this.props.dispatch(indexNav("search", "search", {search: this.state.search}));
   }
@@ -80,7 +80,8 @@ class Browse extends Component {
     console.log("Browse: this.props.index: ", this.props.index);
 
     return (
-      <div className="ui container stacked segment"  >
+      // <div className="ui container stacked segment"  >
+      <div >
         <div className="ui container">
           <div className="column">
             <a>

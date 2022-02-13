@@ -46,7 +46,7 @@ import history from '../RouteHistory';
 //     </Route>
 //   </Router>
 // );
-var routes = (
+const routes = (
   <Router history={history}>
     <Route path='/' component={Main}>
       <IndexRoute component={Browse} />
@@ -81,4 +81,5 @@ var routes = (
   </Router>
 );
 
-module.exports = routes;
+export default routes;
+// module.exports = routes;

@@ -2,7 +2,8 @@
  * Created by govind on 11/25/16.
  */
 
-import React, {Component, PropTypes} from 'react';
+import React, {Component} from 'react';
+import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
 var Modal = require('react-modal');
 import MessageItem from './messageitem';

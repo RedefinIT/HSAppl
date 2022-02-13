@@ -2,7 +2,8 @@
  * Created by govind on 8/4/17.
  */
 
-import React, {Component, PropTypes} from 'react';
+import React, {Component} from 'react';
+import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
 import { Divider, Tab } from 'semantic-ui-react';
 
