@@ -12,8 +12,9 @@ import React, {Component} from 'react';
 import PropTypes from 'prop-types';
 
 import {indexNav} from '../actions/indexactions';
+import {connect} from "react-redux";
 
-const Link = require('react-router').Link;
+// const Link = require('react-router').Link;
 const HSFileUpload = require('./hsfileupload/hsfileupload');
 
 const MENU_LABELS = {
@@ -35,8 +36,8 @@ const MENU_LABELS = {
 
 class Main extends Component {
 
-  constructor() {
-    super();
+  constructor(props) {
+    super(props);
     this._onClick = this._onClick.bind(this);
     this.onMenuClick = this.onMenuClick.bind(this);
     this._onChange = this._onChange.bind(this);
@@ -65,8 +66,6 @@ class Main extends Component {
   _onSearchClick(event) {
     console.log("Main: _onSearchClick: event: ", event.target);
     console.log("Main: _onSearchClick: this.state: ", this.state);
-
-
     this.props.dispatch(indexNav("search", "search", {search: this.state.text}));
   }
 
@@ -106,6 +105,8 @@ class Main extends Component {
     console.log("Main: render: this.props.children: ", this.props.children);
 
     let sidebar_className = "ui inverted left vertical sidebar menu " + this.state.sidebar;
+
+    // return (<div></div>);
 
     return (
       <div>
@@ -149,7 +150,7 @@ class Main extends Component {
             <div >
               <div className="ui breadcrumb">
                 <a className="active section">
-                  <Link to="/">{MENU_LABELS.home}</Link>
+                  {/*<Link to="/">{MENU_LABELS.home}</Link>*/}
                 </a>
                 <i className="right angle icon divider"></i>
               </div>
@@ -167,4 +168,15 @@ class Main extends Component {
 }
 ;
 
-module.exports = Main;
+const mapStateToProps = (state) => {
+  const category = 'home';
+
+  return {
+    category: category,
+    index: state.index.getIn(['categories', category])
+
+  };
+};
+
+// export default Main;
+export default connect(mapStateToProps)(Main);

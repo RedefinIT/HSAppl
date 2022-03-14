@@ -9,12 +9,12 @@ import { connect } from 'react-redux';
 
 import {indexNav} from '../actions/indexactions';
 import {getFileBaseURL} from '../Api';
-var HSFileUpload = require('./hsfileupload/hsfileupload');
+const HSFileUpload = require('./hsfileupload/hsfileupload');
 
 class Browse extends Component {
 
-  constructor() {
-    super();
+  constructor(props) {
+    super(props);
     console.log("Browse");
 
     this.onTileClick= this.onTileClick.bind(this);
@@ -74,7 +74,7 @@ class Browse extends Component {
 
   render () {
 
-    const { store } = this.context;
+    // const { store } = this.context;
 
     console.log("Browse: this.state: ", this.state);
     console.log("Browse: this.props.index: ", this.props.index);
@@ -87,7 +87,7 @@ class Browse extends Component {
             <a>
               <HSFileUpload caption="Upload Files" tag="generic"/>
             </a>
-            <a class="ui icon fluid input">
+            <a className="ui icon fluid input">
               <i className="inverted circular search link icon" onClick={this._onSearchClick}></i>
               <input placeholder="Global Search..." type="text" onKeyPress={this._onSearchEnter}  onChange={this._onSearchChange}></input>
             </a>
@@ -253,7 +253,7 @@ class Browse extends Component {
     );
   }
 
-};
+}
 
 Browse.contextTypes = {
   store: PropTypes.object
@@ -281,7 +281,6 @@ const mapStateToProps = (state, props) => {
   return {
     category: category,
     index: state.index.getIn(['categories', category])
-
   };
 };
 

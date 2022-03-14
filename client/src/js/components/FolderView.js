@@ -268,7 +268,7 @@ FolderView.propTypes = {
 };
 
 const mapStateToProps = (state) => {
-  const category = 'home';
+  const category = 'fileexplorer';
 
   return {
     category: category,

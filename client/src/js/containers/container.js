@@ -2,15 +2,17 @@
  * Created by govind on 7/21/16.
  */
 
-var React = require('react');
+const React = require('react');
+const {Component} = require("react");
 
-var HSContainer = React.createClass({
-  render: function () {
+class HSContainer extends Component{
+// var HSContainer = React.createClass({
+  render () {
     return (<div>
       </div>
 
     )
   }
-});
+};
 
-module.exports = HSContainer;
+// module.exports = HSContainer;

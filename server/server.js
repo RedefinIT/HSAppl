@@ -2,25 +2,24 @@
  * Created by govind on 7/23/16.
  */
 
-var express = require("express");
-var restlayer = require('./RESTLayer');
-var homeServer = require('./homeserver/homeserver');
-var esclient = require('./elasticsearch/esclient');
-var bodyParser = require('body-parser');
-var child_process = require("./childprocess/childprocess");
-var directories = require('./categories/directories');
-var photos = require('./categories/photos');
-var digitallibrary = require('./categories/digitallibrary');
-var documents = require('./categories/documents');
-var financials = require('./categories/financials');
-var google = require('./cloud/google');
-var messages = require('./categories/messages');
-var financials = require('./categories/financials');
-var contacts = require('./categories/contacts');
+const express = require("express");
+const restlayer = require('./RESTLayer');
+const homeServer = require('./homeserver/homeserver');
+const esclient = require('./elasticsearch/esclient');
+const bodyParser = require('body-parser');
+const child_process = require("./childprocess/childprocess");
+const directories = require('./categories/directories');
+const photos = require('./categories/photos');
+const digitallibrary = require('./categories/digitallibrary');
+const documents = require('./categories/documents');
+const google = require('./cloud/google');
+const messages = require('./categories/messages');
+const financials = require('./categories/financials');
+const contacts = require('./categories/contacts');
 
-var hssettings = require("./settings/settings");
+const hssettings = require("./settings/settings");
 
-var app = express();
+const app = express();
 
 // The below code is required to enable Cross Origin REST Calls
 // This is required as REST server listens on 3010 port
@@ -44,7 +43,7 @@ app.get('/rest/photos', function(req, resp){
   console.log("get /rest/photos: req: ", req.params);
   console.log("get /rest/photos: req: ", req.query);
 
-  var query = {"sort": [
+  const query = {"sort": [
     {"import_date" : "desc"},
     {"file_date" : "desc"}
   ]};
@@ -83,7 +82,7 @@ app.get('/rest/system', function(req, resp){
 
 app.get('/rest/googleauthcallback', function(req, resp){
 
-  var code = req.query.code;
+  const code = req.query.code;
   console.log("/rest/googleauthcallback: code: ", code);
   // google.authorize2(code);
 

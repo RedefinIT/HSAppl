@@ -1,20 +1,23 @@
+import {Component} from "react";
+
 /**
  * Created by govind on 7/23/16.
  */
 
 const FileUpload = require('react-fileupload');
-var React = require('react');
+const React = require('react');
 import {fileServerBaseURL} from '../../Api';
 
-var HSFileUpload = React.createClass({
+class HSFileUpload extends Component{
+// var HSFileUpload = React.createClass({
 
-  getDefaultProps: function () {
+  getDefaultProps () {
     return {
       text: 'Welcome home from props!'
     }
-  },
+  }
 
-  getInitialState: function () {
+  getInitialState () {
 
     console.log("HSFileUpload getInitialState: ", this.props.caption);
     console.log("HSFileUpload getInitialState: ", this.props.context);
@@ -41,25 +44,25 @@ var HSFileUpload = React.createClass({
         multiple:true
       }
     }
-  },
+  }
 
-  uploadProgress : function(progress){
+  uploadProgress (progress){
     console.log('loading...',progress);
-  },
+  }
 
-  uploadSuccess : function(resp){
+  uploadSuccess (resp){
     console.log('upload success: ', resp);
-  },
-  uploadError : function(err){
+  }
+  uploadError (err){
     console.log('uploadError: ', err)
     console.log('uploadError: ', err.message)
-  },
-  uploadFail : function(resp){
+  }
+  uploadFail (resp){
     console.log('uploadFail: ', resp)
 
-  },
+  }
 
-  _beforeUpload: function(files, mill) {
+  _beforeUpload(files, mill) {
 
     console.log("HSFileUpload beforeUpload, ", this.state.options);
     return true;
@@ -79,33 +82,32 @@ var HSFileUpload = React.createClass({
     //}
     //console.log("returning false");
     //return false;
-  },
+  }
 
   /*
    * This function will be called right after the component mounting on DOM
    * and before render()
    * */
-  componentWillMount: function () {
+  componentWillMount () {
     console.log("HSFileUpload componentWillMount: ");
 
-  },
+  }
 
   /*
    * This function will be called after render()
    * It is good idea to perform any async operations here as render can show some default
    * content first and this function can asyncronously trigger render() when there is data
    * */
-  componentDidMount: function () {
+  componentDidMount () {
     console.log("HSFileUpload componentDidMount: ");
+  }
 
-  },
 
+  componentWillUnmount () {
 
-  componentWillUnmount: function () {
+  }
 
-  },
-
-  render: function () {
+  render () {
 
     // console.log("HSFileUpload render: ", this.props);
     console.log("HSFileUpload render: ", this.props.caption);
@@ -125,6 +127,6 @@ var HSFileUpload = React.createClass({
     //  />
     //);
   }
-});
+};
 
-module.exports = HSFileUpload;
+export default HSFileUpload;
