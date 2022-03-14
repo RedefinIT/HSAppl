@@ -16,7 +16,7 @@
     "express": "^4.14.0",
     "googleapis": "^22.2.0",
     "jsonwebtoken": "^8.5.1",
-    "lodash": "^4.13.1",
+    "lodash": "^4.17.21",
     "multer": "^1.1.0",
     "request": "^2.81.0",
     "sharp": "^0.17.0"
