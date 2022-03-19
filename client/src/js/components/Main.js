@@ -89,13 +89,13 @@ class Main extends Component {
   _onClick(event) {
     console.log("onClick: ", event.target.name);
 
-    if (event.target.name == "home") {
+    if (event.target.name === "home") {
       this.props.dispatch(indexNav("/", "home"));
-    } else if (event.target.name == "messages") {
+    } else if (event.target.name === "messages") {
       this.props.dispatch(indexNav("/messages", "messages"));
-    } else if (event.target.name == "activity") {
+    } else if (event.target.name === "activity") {
       this.props.dispatch(indexNav("/activity", "activity"));
-    } else if (event.target.name == "phase2") {
+    } else if (event.target.name === "phase2") {
       this.props.dispatch(indexNav("/phase2", "phase2"));
     }
   }
@@ -166,7 +166,17 @@ class Main extends Component {
     );
   }
 }
-;
+
+
+Main.contextTypes = {
+  store: PropTypes.object
+};
+
+Main.propTypes = {
+  type: PropTypes.string.isRequired,
+  dispatch: PropTypes.func.isRequired
+};
+
 
 const mapStateToProps = (state) => {
   const category = 'home';

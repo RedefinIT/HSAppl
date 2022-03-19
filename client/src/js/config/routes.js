@@ -2,12 +2,12 @@
  * Created by govind on 7/16/16.
  */
 const React = require('react');
-import {BrowserRouter as Router, Routes, Route} from 'react-router-dom';
+import {BrowserRouter as Router, Route} from 'react-router-dom';
 // const ReactRouter = require('react-router-dom');
 // const Router = ReactRouter.Router;
 // const Route = ReactRouter.Route;
 // const IndexRoute = ReactRouter.IndexRoute;
-const Main = require('../components/Main');
+import Main from '../components/Main';
 import Travel from '../components/FolderView';
 import Assets from '../components/assets/assets';
 import Financials from '../components/financials/financials';
@@ -48,36 +48,34 @@ import history from '../RouteHistory';
 // );
 const routes = (
   <Router history={history}>
-    <Routes>
-    <Route path='/' element={<Main/>} >
-      {/*<IndexRoute component={Browse} />*/}
-      <Route path='items' element={<Items/>} />
-      <Route path='assets' element={<Documents/>} />
-      <Route path='browse' element={<Browse/>} />
-      <Route path='content' element={<Content/>} />
-      <Route path='/photos/photoframe' view="fullview" element={<PhotoFrame/>} />
-      <Route path='/photos' element={<Photos/>}/>
-      {/*<Route path='audios' component={Audios} />*/}
-      {/*<Route path='videos' component={Videos} />*/}
-      {/*<Route path='contacts' component={Contacts} />*/}
-      {/*<Route path='contactinfo' component={ContactInfo} />*/}
-      {/*<Route path='financials' component={Accounts} />*/}
-      {/*<Route path='medical' component={Documents} />*/}
-      {/*<Route path='financialitem' component={FinancialItem} />*/}
-      {/*<Route path='digitallibrary' component={DigitalLibrary} />*/}
-      {/*<Route path='bookinfo' component={BookInfo} />*/}
-      {/*<Route path='documents' component={Documents} />*/}
-      {/*<Route path='documentview' component={DocumentView} />*/}
-      {/*<Route path='messages' component={Messages} />*/}
-      {/*<Route path='activity' component={Messages} />*/}
-      {/*<Route path='messageitem' component={MessageItem} />*/}
-      {/*<Route path='travel' component={Documents} />*/}
-      {/*<Route path='search' component={Search} />*/}
-      {/*<Route path='directories' component={Cards} />*/}
-      {/*<Route path='settings' component={Settings} />*/}
-      {/*<Route path='cloudconnections' component={CloudConnections} />*/}
+    <Route path={'/'} component={Main} >
+    {/*<IndexRoute component={Browse} />*/}
+    <Route path={'items'} component={Items} />
+    <Route path={'assets'} component={Documents} />
+    <Route path={'browse'} component={Browse} />
+    <Route path={'content'} component={Content} />
+    <Route path={'/photos/photoframe'} view="fullview" component={PhotoFrame} />
+    <Route path={'/photos'} component={Photos}/>
+    <Route path='audios' component={Audios} />
+    <Route path='videos' component={Videos} />
+    <Route path='contacts' component={Contacts} />
+    <Route path='contactinfo' component={ContactInfo} />
+    <Route path='financials' component={Accounts} />
+    <Route path='medical' component={Documents} />
+    <Route path='financialitem' component={FinancialItem} />
+    <Route path='digitallibrary' component={DigitalLibrary} />
+    <Route path='bookinfo' component={BookInfo} />
+    <Route path='documents' component={Documents} />
+    <Route path='documentview' component={DocumentView} />
+    <Route path='messages' component={Messages} />
+    <Route path='activity' component={Messages} />
+    <Route path='messageitem' component={MessageItem} />
+    <Route path='travel' component={Documents} />
+    <Route path='search' component={Search} />
+    <Route path='directories' component={Cards} />
+    <Route path='settings' component={Settings} />
+    <Route path='cloudconnections' component={CloudConnections} />
     </Route>
-    </Routes>
   </Router>
 );
 

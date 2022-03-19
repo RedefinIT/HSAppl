@@ -34,7 +34,7 @@ class Documents extends Component{
    * This function will be called right after the component mounting on DOM
    * and before render()
    * */
-  componentWillMount() {
+  componentDidMount() {
 
 
 
@@ -95,11 +95,11 @@ class Documents extends Component{
    * It is good idea to perform any async operations here as render can show some default
    * content first and this function can asyncronously trigger render() when there is data
    * */
-  componentWillMount() {
-    console.log("Documents: componentWillMount: props: ", this.props);
-    console.log("Documents: componentWillMount: category: ", this.props.category);
-    console.log("Documents: componentWillMount: context: ", this.props.documents.get('context'));
-    console.log("Documents: componentWillMount context: ", this.props.context);
+  componentDidMount() {
+    console.log("Documents: componentDidMount: props: ", this.props);
+    console.log("Documents: componentDidMount: category: ", this.props.category);
+    console.log("Documents: componentDidMount: context: ", this.props.documents.get('context'));
+    console.log("Documents: componentDidMount context: ", this.props.context);
     window.addEventListener('scroll', this.handleScroll);
 
     let context = this.props.documents.get('context');

@@ -73,10 +73,10 @@ class MessageItem extends Component {
    * This function will be called right after the component mounting on DOM
    * and before render()
    * */
-  componentWillMount() {
-    console.log("componentWillMount................");
+  componentDidMount() {
+    console.log("componentDidMount................");
     console.log ("@#@###@#", this.props.view);
-    console.log("componentWillMount ", this.props.messageitem1);
+    console.log("componentDidMount ", this.props.messageitem1);
 
     // if(this.props.view != 'listview') {
     //   this.props.dispatch(itemLoad("MessageItem", this.props.messageitem1.id));

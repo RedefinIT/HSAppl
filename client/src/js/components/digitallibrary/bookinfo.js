@@ -119,7 +119,7 @@ class BookInfo extends Component {
    * This function will be called right after the component mounting on DOM
    * and before render()
    * */
-  componentWillMount () {
+  componentDidMount () {
 
   }
 
@@ -132,8 +132,8 @@ class BookInfo extends Component {
     // this.props.dispatch(itemLoad("bookinfo", {}));
   }
 
-  componentWillMount() {
-    console.log("BookInfo: componentWillMount: props: ", this.props);
+  componentDidMount() {
+    console.log("BookInfo: componentDidMount: props: ", this.props);
 
     // window.addEventListener('keypress', this._handleKeyPress);
 

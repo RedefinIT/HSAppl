@@ -33,7 +33,7 @@ class Accounts extends Component{
    * This function will be called right after the component mounting on DOM
    * and before render()
    * */
-  componentWillMount() {
+  componentDidMount() {
 
   }
 
@@ -92,8 +92,8 @@ class Accounts extends Component{
    * It is good idea to perform any async operations here as render can show some default
    * content first and this function can asyncronously trigger render() when there is data
    * */
-  componentWillMount() {
-    console.log("Accounts: componentWillMount: props: ", this.props);
+  componentDidMount() {
+    console.log("Accounts: componentDidMount: props: ", this.props);
 
     this.props.dispatch(accountsLoad({}));
     window.addEventListener('scroll', this.handleScroll);

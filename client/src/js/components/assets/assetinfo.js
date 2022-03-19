@@ -51,7 +51,7 @@ class AssetInfo extends Component {
    * This function will be called right after the component mounting on DOM
    * and before render()
    * */
-  componentWillMount () {
+  componentDidMount () {
 
   }
 

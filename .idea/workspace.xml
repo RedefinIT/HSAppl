@@ -13,386 +13,40 @@
   <component name="ChangeListManager">
     <list default="true" id="0cdaee3a-8cd8-49b0-8f15-60c79c62db24" name="Default" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/client/.babelrc" beforeDir="false" afterPath="$PROJECT_DIR$/client/.babelrc" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/client/package-lock.json" beforeDir="false" afterPath="$PROJECT_DIR$/client/package-lock.json" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/client/package.json" beforeDir="false" afterPath="$PROJECT_DIR$/client/package.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/LICENSE" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/build/pdf.js" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/build/pdf.worker.js" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/cmaps/78-EUC-H.bcmap" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/cmaps/78-EUC-V.bcmap" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/cmaps/78-H.bcmap" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/cmaps/78-RKSJ-H.bcmap" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/cmaps/78-RKSJ-V.bcmap" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/cmaps/78-V.bcmap" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/cmaps/78ms-RKSJ-H.bcmap" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/cmaps/78ms-RKSJ-V.bcmap" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/cmaps/83pv-RKSJ-H.bcmap" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/cmaps/90ms-RKSJ-H.bcmap" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/cmaps/90ms-RKSJ-V.bcmap" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/cmaps/90msp-RKSJ-H.bcmap" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/cmaps/90msp-RKSJ-V.bcmap" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/cmaps/90pv-RKSJ-H.bcmap" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/cmaps/90pv-RKSJ-V.bcmap" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/cmaps/Add-H.bcmap" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/cmaps/Add-RKSJ-H.bcmap" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/cmaps/Add-RKSJ-V.bcmap" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/cmaps/Add-V.bcmap" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/cmaps/Adobe-CNS1-0.bcmap" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/cmaps/Adobe-CNS1-1.bcmap" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/cmaps/Adobe-CNS1-2.bcmap" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/cmaps/Adobe-CNS1-3.bcmap" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/cmaps/Adobe-CNS1-4.bcmap" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/cmaps/Adobe-CNS1-5.bcmap" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/cmaps/Adobe-CNS1-6.bcmap" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/cmaps/Adobe-CNS1-UCS2.bcmap" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/cmaps/Adobe-GB1-0.bcmap" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/cmaps/Adobe-GB1-1.bcmap" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/cmaps/Adobe-GB1-2.bcmap" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/cmaps/Adobe-GB1-3.bcmap" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/cmaps/Adobe-GB1-4.bcmap" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/cmaps/Adobe-GB1-5.bcmap" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/cmaps/Adobe-GB1-UCS2.bcmap" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/cmaps/Adobe-Japan1-0.bcmap" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/cmaps/Adobe-Japan1-1.bcmap" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/cmaps/Adobe-Japan1-2.bcmap" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/cmaps/Adobe-Japan1-3.bcmap" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/cmaps/Adobe-Japan1-4.bcmap" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/cmaps/Adobe-Japan1-5.bcmap" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/cmaps/Adobe-Japan1-6.bcmap" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/cmaps/Adobe-Japan1-UCS2.bcmap" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/cmaps/Adobe-Korea1-0.bcmap" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/cmaps/Adobe-Korea1-1.bcmap" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/cmaps/Adobe-Korea1-2.bcmap" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/cmaps/Adobe-Korea1-UCS2.bcmap" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/cmaps/B5-H.bcmap" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/cmaps/B5-V.bcmap" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/cmaps/B5pc-H.bcmap" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/cmaps/B5pc-V.bcmap" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/cmaps/CNS-EUC-H.bcmap" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/cmaps/CNS-EUC-V.bcmap" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/cmaps/CNS1-H.bcmap" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/cmaps/CNS1-V.bcmap" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/cmaps/CNS2-H.bcmap" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/cmaps/CNS2-V.bcmap" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/cmaps/ETHK-B5-H.bcmap" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/cmaps/ETHK-B5-V.bcmap" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/cmaps/ETen-B5-H.bcmap" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/cmaps/ETen-B5-V.bcmap" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/cmaps/ETenms-B5-H.bcmap" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/cmaps/ETenms-B5-V.bcmap" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/cmaps/EUC-H.bcmap" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/cmaps/EUC-V.bcmap" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/cmaps/Ext-H.bcmap" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/cmaps/Ext-RKSJ-H.bcmap" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/cmaps/Ext-RKSJ-V.bcmap" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/cmaps/Ext-V.bcmap" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/cmaps/GB-EUC-H.bcmap" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/cmaps/GB-EUC-V.bcmap" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/cmaps/GB-H.bcmap" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/cmaps/GB-V.bcmap" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/cmaps/GBK-EUC-H.bcmap" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/cmaps/GBK-EUC-V.bcmap" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/cmaps/GBK2K-H.bcmap" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/cmaps/GBK2K-V.bcmap" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/cmaps/GBKp-EUC-H.bcmap" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/cmaps/GBKp-EUC-V.bcmap" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/cmaps/GBT-EUC-H.bcmap" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/cmaps/GBT-EUC-V.bcmap" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/cmaps/GBT-H.bcmap" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/cmaps/GBT-V.bcmap" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/cmaps/GBTpc-EUC-H.bcmap" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/cmaps/GBTpc-EUC-V.bcmap" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/cmaps/GBpc-EUC-H.bcmap" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/cmaps/GBpc-EUC-V.bcmap" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/cmaps/H.bcmap" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/cmaps/HKdla-B5-H.bcmap" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/cmaps/HKdla-B5-V.bcmap" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/cmaps/HKdlb-B5-H.bcmap" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/cmaps/HKdlb-B5-V.bcmap" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/cmaps/HKgccs-B5-H.bcmap" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/cmaps/HKgccs-B5-V.bcmap" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/cmaps/HKm314-B5-H.bcmap" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/cmaps/HKm314-B5-V.bcmap" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/cmaps/HKm471-B5-H.bcmap" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/cmaps/HKm471-B5-V.bcmap" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/cmaps/HKscs-B5-H.bcmap" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/cmaps/HKscs-B5-V.bcmap" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/cmaps/Hankaku.bcmap" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/cmaps/Hiragana.bcmap" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/cmaps/KSC-EUC-H.bcmap" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/cmaps/KSC-EUC-V.bcmap" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/cmaps/KSC-H.bcmap" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/cmaps/KSC-Johab-H.bcmap" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/cmaps/KSC-Johab-V.bcmap" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/cmaps/KSC-V.bcmap" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/cmaps/KSCms-UHC-H.bcmap" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/cmaps/KSCms-UHC-HW-H.bcmap" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/cmaps/KSCms-UHC-HW-V.bcmap" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/cmaps/KSCms-UHC-V.bcmap" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/cmaps/KSCpc-EUC-H.bcmap" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/cmaps/KSCpc-EUC-V.bcmap" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/cmaps/Katakana.bcmap" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/cmaps/LICENSE" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/cmaps/NWP-H.bcmap" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/cmaps/NWP-V.bcmap" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/cmaps/RKSJ-H.bcmap" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/cmaps/RKSJ-V.bcmap" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/cmaps/Roman.bcmap" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/cmaps/UniCNS-UCS2-H.bcmap" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/cmaps/UniCNS-UCS2-V.bcmap" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/cmaps/UniCNS-UTF16-H.bcmap" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/cmaps/UniCNS-UTF16-V.bcmap" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/cmaps/UniCNS-UTF32-H.bcmap" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/cmaps/UniCNS-UTF32-V.bcmap" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/cmaps/UniCNS-UTF8-H.bcmap" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/cmaps/UniCNS-UTF8-V.bcmap" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/cmaps/UniGB-UCS2-H.bcmap" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/cmaps/UniGB-UCS2-V.bcmap" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/cmaps/UniGB-UTF16-H.bcmap" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/cmaps/UniGB-UTF16-V.bcmap" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/cmaps/UniGB-UTF32-H.bcmap" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/cmaps/UniGB-UTF32-V.bcmap" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/cmaps/UniGB-UTF8-H.bcmap" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/cmaps/UniGB-UTF8-V.bcmap" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/cmaps/UniJIS-UCS2-H.bcmap" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/cmaps/UniJIS-UCS2-HW-H.bcmap" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/cmaps/UniJIS-UCS2-HW-V.bcmap" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/cmaps/UniJIS-UCS2-V.bcmap" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/cmaps/UniJIS-UTF16-H.bcmap" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/cmaps/UniJIS-UTF16-V.bcmap" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/cmaps/UniJIS-UTF32-H.bcmap" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/cmaps/UniJIS-UTF32-V.bcmap" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/cmaps/UniJIS-UTF8-H.bcmap" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/cmaps/UniJIS-UTF8-V.bcmap" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/cmaps/UniJIS2004-UTF16-H.bcmap" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/cmaps/UniJIS2004-UTF16-V.bcmap" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/cmaps/UniJIS2004-UTF32-H.bcmap" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/cmaps/UniJIS2004-UTF32-V.bcmap" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/cmaps/UniJIS2004-UTF8-H.bcmap" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/cmaps/UniJIS2004-UTF8-V.bcmap" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/cmaps/UniJISPro-UCS2-HW-V.bcmap" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/cmaps/UniJISPro-UCS2-V.bcmap" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/cmaps/UniJISPro-UTF8-V.bcmap" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/cmaps/UniJISX0213-UTF32-H.bcmap" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/cmaps/UniJISX0213-UTF32-V.bcmap" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/cmaps/UniJISX02132004-UTF32-H.bcmap" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/cmaps/UniJISX02132004-UTF32-V.bcmap" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/cmaps/UniKS-UCS2-H.bcmap" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/cmaps/UniKS-UCS2-V.bcmap" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/cmaps/UniKS-UTF16-H.bcmap" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/cmaps/UniKS-UTF16-V.bcmap" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/cmaps/UniKS-UTF32-H.bcmap" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/cmaps/UniKS-UTF32-V.bcmap" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/cmaps/UniKS-UTF8-H.bcmap" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/cmaps/UniKS-UTF8-V.bcmap" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/cmaps/V.bcmap" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/cmaps/WP-Symbol.bcmap" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/compatibility.js" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/compressed.tracemonkey-pldi-09.pdf" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/debugger.js" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/images/annotation-check.svg" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/images/annotation-comment.svg" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/images/annotation-help.svg" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/images/annotation-insert.svg" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/images/annotation-key.svg" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/images/annotation-newparagraph.svg" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/images/annotation-noicon.svg" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/images/annotation-note.svg" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/images/annotation-paragraph.svg" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/images/findbarButton-next-rtl.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/images/findbarButton-next-rtl@2x.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/images/findbarButton-next.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/images/findbarButton-next@2x.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/images/findbarButton-previous-rtl.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/images/findbarButton-previous-rtl@2x.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/images/findbarButton-previous.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/images/findbarButton-previous@2x.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/images/grab.cur" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/images/grabbing.cur" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/images/loading-icon.gif" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/images/loading-small.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/images/loading-small@2x.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/images/secondaryToolbarButton-documentProperties.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/images/secondaryToolbarButton-documentProperties@2x.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/images/secondaryToolbarButton-firstPage.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/images/secondaryToolbarButton-firstPage@2x.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/images/secondaryToolbarButton-handTool.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/images/secondaryToolbarButton-handTool@2x.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/images/secondaryToolbarButton-lastPage.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/images/secondaryToolbarButton-lastPage@2x.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/images/secondaryToolbarButton-rotateCcw.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/images/secondaryToolbarButton-rotateCcw@2x.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/images/secondaryToolbarButton-rotateCw.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/images/secondaryToolbarButton-rotateCw@2x.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/images/shadow.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/images/texture.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/images/toolbarButton-bookmark.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/images/toolbarButton-bookmark@2x.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/images/toolbarButton-download.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/images/toolbarButton-download@2x.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/images/toolbarButton-menuArrows.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/images/toolbarButton-menuArrows@2x.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/images/toolbarButton-openFile.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/images/toolbarButton-openFile@2x.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/images/toolbarButton-pageDown-rtl.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/images/toolbarButton-pageDown-rtl@2x.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/images/toolbarButton-pageDown.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/images/toolbarButton-pageDown@2x.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/images/toolbarButton-pageUp-rtl.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/images/toolbarButton-pageUp-rtl@2x.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/images/toolbarButton-pageUp.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/images/toolbarButton-pageUp@2x.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/images/toolbarButton-presentationMode.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/images/toolbarButton-presentationMode@2x.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/images/toolbarButton-print.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/images/toolbarButton-print@2x.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/images/toolbarButton-search.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/images/toolbarButton-search@2x.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/images/toolbarButton-secondaryToolbarToggle-rtl.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/images/toolbarButton-secondaryToolbarToggle-rtl@2x.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/images/toolbarButton-secondaryToolbarToggle.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/images/toolbarButton-secondaryToolbarToggle@2x.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/images/toolbarButton-sidebarToggle-rtl.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/images/toolbarButton-sidebarToggle-rtl@2x.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/images/toolbarButton-sidebarToggle.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/images/toolbarButton-sidebarToggle@2x.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/images/toolbarButton-viewAttachments.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/images/toolbarButton-viewAttachments@2x.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/images/toolbarButton-viewOutline-rtl.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/images/toolbarButton-viewOutline-rtl@2x.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/images/toolbarButton-viewOutline.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/images/toolbarButton-viewOutline@2x.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/images/toolbarButton-viewThumbnail.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/images/toolbarButton-viewThumbnail@2x.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/images/toolbarButton-zoomIn.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/images/toolbarButton-zoomIn@2x.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/images/toolbarButton-zoomOut.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/images/toolbarButton-zoomOut@2x.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/images/treeitem-collapsed-rtl.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/images/treeitem-collapsed-rtl@2x.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/images/treeitem-collapsed.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/images/treeitem-collapsed@2x.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/images/treeitem-expanded.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/images/treeitem-expanded@2x.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/l10n.js" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/locale/ach/viewer.properties" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/locale/af/viewer.properties" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/locale/ak/viewer.properties" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/locale/an/viewer.properties" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/locale/ar/viewer.properties" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/locale/as/viewer.properties" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/locale/ast/viewer.properties" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/locale/az/viewer.properties" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/locale/be/viewer.properties" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/locale/bg/viewer.properties" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/locale/bn-BD/viewer.properties" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/locale/bn-IN/viewer.properties" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/locale/br/viewer.properties" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/locale/bs/viewer.properties" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/locale/ca/viewer.properties" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/locale/cs/viewer.properties" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/locale/csb/viewer.properties" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/locale/cy/viewer.properties" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/locale/da/viewer.properties" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/locale/de/viewer.properties" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/locale/el/viewer.properties" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/locale/en-GB/viewer.properties" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/locale/en-US/viewer.properties" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/locale/en-ZA/viewer.properties" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/locale/eo/viewer.properties" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/locale/es-AR/viewer.properties" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/locale/es-CL/viewer.properties" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/locale/es-ES/viewer.properties" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/locale/es-MX/viewer.properties" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/locale/et/viewer.properties" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/locale/eu/viewer.properties" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/locale/fa/viewer.properties" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/locale/ff/viewer.properties" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/locale/fi/viewer.properties" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/locale/fr/viewer.properties" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/locale/fy-NL/viewer.properties" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/locale/ga-IE/viewer.properties" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/locale/gd/viewer.properties" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/locale/gl/viewer.properties" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/locale/gu-IN/viewer.properties" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/locale/he/viewer.properties" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/locale/hi-IN/viewer.properties" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/locale/hr/viewer.properties" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/locale/hu/viewer.properties" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/locale/hy-AM/viewer.properties" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/locale/id/viewer.properties" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/locale/is/viewer.properties" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/locale/it/viewer.properties" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/locale/ja/viewer.properties" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/locale/ka/viewer.properties" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/locale/kk/viewer.properties" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/locale/km/viewer.properties" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/locale/kn/viewer.properties" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/locale/ko/viewer.properties" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/locale/ku/viewer.properties" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/locale/lg/viewer.properties" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/locale/lij/viewer.properties" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/locale/locale.properties" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/locale/lt/viewer.properties" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/locale/lv/viewer.properties" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/locale/mai/viewer.properties" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/locale/mk/viewer.properties" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/locale/ml/viewer.properties" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/locale/mn/viewer.properties" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/locale/mr/viewer.properties" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/locale/ms/viewer.properties" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/locale/my/viewer.properties" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/locale/nb-NO/viewer.properties" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/locale/nl/viewer.properties" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/locale/nn-NO/viewer.properties" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/locale/nso/viewer.properties" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/locale/oc/viewer.properties" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/locale/or/viewer.properties" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/locale/pa-IN/viewer.properties" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/locale/pl/viewer.properties" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/locale/pt-BR/viewer.properties" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/locale/pt-PT/viewer.properties" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/locale/rm/viewer.properties" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/locale/ro/viewer.properties" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/locale/ru/viewer.properties" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/locale/rw/viewer.properties" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/locale/sah/viewer.properties" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/locale/si/viewer.properties" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/locale/sk/viewer.properties" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/locale/sl/viewer.properties" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/locale/son/viewer.properties" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/locale/sq/viewer.properties" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/locale/sr/viewer.properties" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/locale/sv-SE/viewer.properties" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/locale/sw/viewer.properties" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/locale/ta-LK/viewer.properties" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/locale/ta/viewer.properties" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/locale/te/viewer.properties" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/locale/th/viewer.properties" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/locale/tl/viewer.properties" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/locale/tn/viewer.properties" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/locale/tr/viewer.properties" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/locale/uk/viewer.properties" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/locale/ur/viewer.properties" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/locale/vi/viewer.properties" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/locale/wo/viewer.properties" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/locale/xh/viewer.properties" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/locale/zh-CN/viewer.properties" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/locale/zh-TW/viewer.properties" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/locale/zu/viewer.properties" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/viewer.css" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/viewer.html" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/pdfjs-1.5.188-dist/web/viewer.js" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/semantic.json" beforeDir="false" afterPath="$PROJECT_DIR$/client/semantic.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/src/index.html" beforeDir="false" afterPath="$PROJECT_DIR$/client/src/index.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/client/src/js/components/AccountPage.js" beforeDir="false" afterPath="$PROJECT_DIR$/client/src/js/components/AccountPage.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/client/src/js/components/Content.js" beforeDir="false" afterPath="$PROJECT_DIR$/client/src/js/components/Content.js" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/client/src/js/components/FolderView.js" beforeDir="false" afterPath="$PROJECT_DIR$/client/src/js/components/FolderView.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/client/src/js/components/Home.js" beforeDir="false" afterPath="$PROJECT_DIR$/client/src/js/components/Home.js" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/client/src/js/components/Main.js" beforeDir="false" afterPath="$PROJECT_DIR$/client/src/js/components/Main.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/src/js/components/browse.js" beforeDir="false" afterPath="$PROJECT_DIR$/client/src/js/components/browse.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/client/src/js/components/assets/assetinfo.js" beforeDir="false" afterPath="$PROJECT_DIR$/client/src/js/components/assets/assetinfo.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/client/src/js/components/assets/assets.js" beforeDir="false" afterPath="$PROJECT_DIR$/client/src/js/components/assets/assets.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/client/src/js/components/audios/audios.js" beforeDir="false" afterPath="$PROJECT_DIR$/client/src/js/components/audios/audios.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/client/src/js/components/cards.js" beforeDir="false" afterPath="$PROJECT_DIR$/client/src/js/components/cards.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/client/src/js/components/contacts/contactinfo.js" beforeDir="false" afterPath="$PROJECT_DIR$/client/src/js/components/contacts/contactinfo.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/client/src/js/components/contacts/contacts.js" beforeDir="false" afterPath="$PROJECT_DIR$/client/src/js/components/contacts/contacts.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/client/src/js/components/digitallibrary/bookinfo.js" beforeDir="false" afterPath="$PROJECT_DIR$/client/src/js/components/digitallibrary/bookinfo.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/client/src/js/components/digitallibrary/digitallibrary.js" beforeDir="false" afterPath="$PROJECT_DIR$/client/src/js/components/digitallibrary/digitallibrary.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/client/src/js/components/documents/documents.js" beforeDir="false" afterPath="$PROJECT_DIR$/client/src/js/components/documents/documents.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/client/src/js/components/documents/documentview.js" beforeDir="false" afterPath="$PROJECT_DIR$/client/src/js/components/documents/documentview.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/client/src/js/components/financials/accounts.js" beforeDir="false" afterPath="$PROJECT_DIR$/client/src/js/components/financials/accounts.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/client/src/js/components/financials/financialitem.js" beforeDir="false" afterPath="$PROJECT_DIR$/client/src/js/components/financials/financialitem.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/client/src/js/components/financials/financials.js" beforeDir="false" afterPath="$PROJECT_DIR$/client/src/js/components/financials/financials.js" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/client/src/js/components/hsfileupload/hsfileupload.js" beforeDir="false" afterPath="$PROJECT_DIR$/client/src/js/components/hsfileupload/hsfileupload.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/client/src/js/components/item.js" beforeDir="false" afterPath="$PROJECT_DIR$/client/src/js/components/item.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/client/src/js/components/items.js" beforeDir="false" afterPath="$PROJECT_DIR$/client/src/js/components/items.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/client/src/js/components/messages/messageitem.js" beforeDir="false" afterPath="$PROJECT_DIR$/client/src/js/components/messages/messageitem.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/client/src/js/components/messages/messages.js" beforeDir="false" afterPath="$PROJECT_DIR$/client/src/js/components/messages/messages.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/client/src/js/components/photos/photoframe.js" beforeDir="false" afterPath="$PROJECT_DIR$/client/src/js/components/photos/photoframe.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/client/src/js/components/photos/photos.js" beforeDir="false" afterPath="$PROJECT_DIR$/client/src/js/components/photos/photos.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/client/src/js/components/search/Search.js" beforeDir="false" afterPath="$PROJECT_DIR$/client/src/js/components/search/Search.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/client/src/js/components/settings/cloudconnections.js" beforeDir="false" afterPath="$PROJECT_DIR$/client/src/js/components/settings/cloudconnections.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/client/src/js/components/settings/settings.js" beforeDir="false" afterPath="$PROJECT_DIR$/client/src/js/components/settings/settings.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/client/src/js/components/settings/settings_29Oct2017.js" beforeDir="false" afterPath="$PROJECT_DIR$/client/src/js/components/settings/settings_29Oct2017.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/client/src/js/components/videos/videos.js" beforeDir="false" afterPath="$PROJECT_DIR$/client/src/js/components/videos/videos.js" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/client/src/js/config/routes.js" beforeDir="false" afterPath="$PROJECT_DIR$/client/src/js/config/routes.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/src/js/containers/container.js" beforeDir="false" afterPath="$PROJECT_DIR$/client/src/js/containers/container.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/server/package.json" beforeDir="false" afterPath="$PROJECT_DIR$/server/package.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/server/server.js" beforeDir="false" afterPath="$PROJECT_DIR$/server/server.js" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -825,14 +479,15 @@
     <property name="WebServerToolWindowFactoryState" value="false" />
     <property name="add_unversioned_files" value="$PROJECT_DIR$/client/semantic/dist/semantic.min.css" />
     <property name="js-jscs-nodeInterpreter" value="/usr/local/bin/node" />
-    <property name="last_opened_file_path" value="$PROJECT_DIR$/../HSWebClient" />
+    <property name="last_opened_file_path" value="$PROJECT_DIR$/client/src" />
     <property name="node.js.detected.package.eslint" value="true" />
     <property name="node.js.detected.package.tslint" value="true" />
     <property name="node.js.selected.package.eslint" value="(autodetect)" />
     <property name="node.js.selected.package.tslint" value="(autodetect)" />
     <property name="nodejs_interpreter_path" value="/usr/local/bin/node" />
     <property name="nodejs_package_manager_path" value="npm" />
-    <property name="settings.editor.selected.configurable" value="preferences.pluginManager" />
+    <property name="settings.editor.selected.configurable" value="Settings.JavaScript" />
+    <property name="ts.external.directory.path" value="$APPLICATION_HOME_DIR$/plugins/JavaScriptLanguage/jsLanguageServicesImpl/external" />
     <property name="vue.rearranger.settings.migration" value="true" />
   </component>
   <component name="RecentsManager">
@@ -1172,7 +827,9 @@
       <workItem from="1646191850733" duration="1493000" />
       <workItem from="1646276005757" duration="67000" />
       <workItem from="1646794563869" duration="4480000" />
-      <workItem from="1647226459572" duration="3763000" />
+      <workItem from="1647226459572" duration="3857000" />
+      <workItem from="1647569643735" duration="7421000" />
+      <workItem from="1647665749406" duration="1699000" />
     </task>
     <servers />
   </component>
@@ -1218,6 +875,10 @@
     <option name="RECENTLY_FILTERED_BRANCH_GROUPS">
       <collection />
     </option>
+  </component>
+  <component name="XSLT-Support.FileAssociations.UIState">
+    <expand />
+    <select />
   </component>
   <component name="editorHistoryManager">
     <entry file="file://$PROJECT_DIR$/server/settings/settings.js">

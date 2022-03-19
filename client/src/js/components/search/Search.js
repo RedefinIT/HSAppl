@@ -24,8 +24,8 @@ class Search extends Component{
    * This function will be called right after the component mounting on DOM
    * and before render()
    * */
-  componentWillMount() {
-    console.log("Search componentWillMount: this.prop.index: ", this.prop.index);
+  componentDidMount() {
+    console.log("Search componentDidMount: this.prop.index: ", this.prop.index);
     // this.props.dispatch(indexLoad("search", {}));
 
   }
