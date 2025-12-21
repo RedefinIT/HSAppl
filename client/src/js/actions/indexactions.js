@@ -225,8 +225,8 @@ export function indexNav (path, category, datajson={}, queryjson={}) {
   console.log("indexactions: indexNav datajson:", datajson);
   console.log("indexactions: indexNav queryjson:", queryjson);
 
-  // TODO: Warning: [history] pushState is deprecated; use push instead 4/21/2018
-  history.pushState(null, (path || `/${category}`));
+  // Navigate to the new route using history v5 API
+  history.push((path || `/${category}`));
   return {
     type: INDEX_NAV,
     category: category,

@@ -224,7 +224,7 @@ export function itemNav (path, category, json) {
   console.log("itemactions: itemNav json:", json);
   console.log("itemactions: itemNav category:", category);
 
-  history.pushState(null, (path || `/${category}`));
+  history.push((path || `/${category}`));
   return {
     type: ITEM_NAV,
     category: category,

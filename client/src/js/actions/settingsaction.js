@@ -111,7 +111,7 @@ export function settingsNav (directory, category, datajson, queryjson) {
   console.log("settingsNav queryjson:", queryjson);
 
   // TODO: Warning: [history] pushState is deprecated; use push instead 4/21/2018
-  history.pushState(null, (directory || `/${category}`));
+  history.push((directory || `/${category}`));
   return {
     type: SETTINGS_NAV,
     category: category,

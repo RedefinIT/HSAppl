@@ -173,7 +173,7 @@ export function accountsNav (path, category, datajson={}, queryjson={}) {
   console.log("accountsactions: accountsNav queryjson:", queryjson);
 
   // TODO: Warning: [history] pushState is deprecated; use push instead 4/21/2018
-  history.pushState(null, (path || `/${category}`));
+  history.push((path || `/${category}`));
   return {
     type: ACCOUNTS_NAV,
     data: datajson,

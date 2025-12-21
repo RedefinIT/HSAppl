@@ -165,7 +165,7 @@ export function documentsNav (directory, category, datajson, queryjson) {
   console.log("documentsactions: documentsNav queryjson:", queryjson);
 
   // TODO: Warning: [history] pushState is deprecated; use push instead 4/21/2018
-  history.pushState(null, (directory || `/${category}`));
+  history.push((directory || `/${category}`));
   return {
     type: DOCUMENTS_NAV,
     category: category,
