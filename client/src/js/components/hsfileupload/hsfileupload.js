@@ -1,32 +1,36 @@
-import {Component} from "react";
+import React, {Component} from "react";
 
 /**
  * Created by govind on 7/23/16.
  */
 
 const FileUpload = require('react-fileupload');
-const React = require('react');
 import {fileServerBaseURL} from '../../Api';
 
 class HSFileUpload extends Component{
-// var HSFileUpload = React.createClass({
 
-  getDefaultProps () {
-    return {
-      text: 'Welcome home from props!'
-    }
+  static defaultProps = {
+    text: 'Welcome home from props!'
   }
 
-  getInitialState () {
+  constructor(props) {
+    super(props);
 
-    console.log("HSFileUpload getInitialState: ", this.props.caption);
-    console.log("HSFileUpload getInitialState: ", this.props.context);
+    console.log("HSFileUpload constructor: ", this.props.caption);
+    console.log("HSFileUpload constructor: ", this.props.context);
 
-    var baseUrl = fileServerBaseURL() + 'upload';
+    const baseUrl = fileServerBaseURL() + 'upload';
 
     console.log("HSFileUpload baseURL: ", baseUrl);
 
-    return {
+    // Bind methods
+    this.uploadProgress = this.uploadProgress.bind(this);
+    this.uploadSuccess = this.uploadSuccess.bind(this);
+    this.uploadError = this.uploadError.bind(this);
+    this.uploadFail = this.uploadFail.bind(this);
+    this._beforeUpload = this._beforeUpload.bind(this);
+
+    this.state = {
       options: {
         baseUrl: baseUrl,
         param:{
@@ -43,7 +47,7 @@ class HSFileUpload extends Component{
         uploadFail: this.uploadFail,
         multiple:true
       }
-    }
+    };
   }
 
   uploadProgress (progress){
@@ -86,17 +90,6 @@ class HSFileUpload extends Component{
 
   /*
    * This function will be called right after the component mounting on DOM
-   * and before render()
-   * */
-  componentDidMount () {
-    console.log("HSFileUpload componentDidMount: ");
-
-  }
-
-  /*
-   * This function will be called after render()
-   * It is good idea to perform any async operations here as render can show some default
-   * content first and this function can asyncronously trigger render() when there is data
    * */
   componentDidMount () {
     console.log("HSFileUpload componentDidMount: ");
