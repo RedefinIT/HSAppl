@@ -11,6 +11,24 @@ import {indexNav} from '../actions/indexactions';
 import {getFileBaseURL} from '../Api';
 const HSFileUpload = require('./hsfileupload/hsfileupload');
 
+// Configuration for category cards
+const CATEGORY_CARDS = [
+  { name: 'contacts', title: 'Contacts', image: 'contacts.png', count: 'Count 123' },
+  { name: 'photos', title: 'Photos', image: 'photos.png', count: 'Count 123' },
+  { name: 'audios', title: 'Audios and Music', image: 'Music.jpg', count: 'Count 123' },
+  { name: 'videos', title: 'Videos and Movies', image: 'Videos.jpg', count: 'Count 123' },
+  { name: 'digitallibrary', title: 'Digital Library', image: 'DigitalLibrary.png', count: 'Count 123' },
+  { name: 'financials', title: 'Financials', image: 'Financials.png', count: 'Count 123' },
+  { name: 'medical', title: 'Medical Records', image: 'medical_records.png', count: 'Count 123' },
+  { name: 'travel', title: 'Travel', image: 'travel.jpg', count: 'Count 123' },
+  { name: 'assets', title: 'Assets', image: 'Assets.jpg', count: 'Count 123' },
+  { name: 'unknown', title: 'Unknown', image: 'Unknown.jpg', count: '' },
+  { name: 'settings', title: 'Settings', image: 'Settings.png', count: '' }
+];
+
+// Categories that require directory navigation
+const DIRECTORY_CATEGORIES = ['photos', 'digitallibrary', 'medical', 'travel', 'assets'];
+
 class Browse extends Component {
 
   constructor(props) {
@@ -51,26 +69,39 @@ class Browse extends Component {
     console.log("on tile click: ", event.target);
     console.log("on tile click: ", event.target.getAttribute('name'));
 
+    const categoryName = event.target.getAttribute('name');
 
-   if(["photos", "digitallibrary", "medical", 'travel', 'assets'].find(function(item){
-       return event.target.getAttribute("name") === item;
-     })) {
-     // if one of "photos", digitallibrary" etc then show directories
-     this.props.dispatch(indexNav('/directories', 'directories', {"category": event.target.getAttribute('name')}));
-   } else {
-     this.props.dispatch(indexNav(event.target.getAttribute('name'), event.target.getAttribute('name')));
-   }
-
-
-    // if(event.target.getAttribute('name') == 'photos') {
-    //   this.props.dispatch(indexNav('/directories', 'directories', {"category": "photos"}));
-    // }
-    // else {
-    //   this.props.dispatch(indexNav(event.target.getAttribute('name'), event.target.getAttribute('name')));
-    // }
-
+    if (DIRECTORY_CATEGORIES.includes(categoryName)) {
+      // Categories that require directory navigation
+      this.props.dispatch(indexNav('/directories', 'directories', {"category": categoryName}));
+    } else {
+      this.props.dispatch(indexNav(categoryName, categoryName));
+    }
   }
 
+  renderCard(card) {
+    return (
+      <div className="ui link card" key={card.name}>
+        <div className="image tiny">
+          <img
+            src={getFileBaseURL("system") + card.image}
+            className="ui fluid floated small image"
+            name={card.name}
+            alt={card.title}
+          />
+        </div>
+        <div className="content">
+          <div className="header">{card.title}</div>
+          <div className="meta">
+            <span className="category">{card.count}</span>
+          </div>
+          <div className="description">
+            <p></p>
+          </div>
+        </div>
+      </div>
+    );
+  }
 
   render () {
 
@@ -94,160 +125,7 @@ class Browse extends Component {
           </div>
         </div>
         <div className="ui link cards" onClick={this.onTileClick}>
-          <div className="ui link card"  >
-            <div className="image tiny" >
-              <img src={ getFileBaseURL("system") + "contacts.png"} className="ui  floated small image" name="contacts" ></img>
-            </div>
-            <div className="content" >
-              <div className="header">Contacts</div>
-              <div className="meta">
-                <span className="category">Count 123</span>
-              </div>
-              <div className="description">
-                <p></p>
-              </div>
-            </div>
-          </div>
-          <div className="ui link card" >
-            <div className="image tiny" >
-              <img src={ getFileBaseURL("system") + "photos.png"} className="ui  floated small image" name="photos" ></img>
-            </div>
-            <div className="content" >
-              <div className="header">Photos</div>
-              <div className="meta">
-                <span className="category">Count 123</span>
-              </div>
-              <div className="description">
-                <p></p>
-              </div>
-            </div>
-          </div>
-          <div className="ui link card" >
-            <div className="image tiny" >
-              <img src={ getFileBaseURL("system") + "Music.jpg"} className="ui fluid floated small image" name="audios" ></img>
-            </div>
-            <div className="content" >
-              <div className="header">Audios and Music</div>
-              <div className="meta">
-                <span className="category">Count 123</span>
-              </div>
-              <div className="description">
-                <p></p>
-              </div>
-            </div>
-          </div>
-          <div className="ui link card" >
-            <div className="image tiny" >
-              <img src={ getFileBaseURL("system") + "Videos.jpg"} className="ui fluid floated small image" name="videos" ></img>
-            </div>
-            <div className="content" >
-              <div className="header">Videos and Movies</div>
-              <div className="meta">
-                <span className="category">Count 123</span>
-              </div>
-              <div className="description">
-                <p></p>
-              </div>
-            </div>
-          </div>
-          <div className="ui link card">
-            <div className="image tiny" >
-              <img src={ getFileBaseURL("system") + "DigitalLibrary.png"} className="ui fluid floated small image" name="digitallibrary" ></img>
-            </div>
-            <div className="content" >
-              <div className="header">Digital Library</div>
-              <div className="meta">
-                <span className="category">Count 123</span>
-              </div>
-              <div className="description">
-                <p></p>
-              </div>
-            </div>
-          </div>
-          <div className="ui link card">
-            <div className="image tiny" >
-              <img src={ getFileBaseURL("system") + "Financials.png"} className="ui fluid floated small image" name="financials" ></img>
-            </div>
-            <div className="content" >
-              <div className="header">Financials</div>
-              <div className="meta">
-                <span className="category">Count 123</span>
-              </div>
-              <div className="description">
-                <p></p>
-              </div>
-            </div>
-          </div>
-          <div className="ui link card">
-            <div className="image tiny" >
-              <img src={ getFileBaseURL("system") + "medical_records.png"} className="ui fluid floated small image" name="medical" ></img>
-            </div>
-            <div className="content" >
-              <div className="header">Medical Records</div>
-              <div className="meta">
-                <span className="category">Count 123</span>
-              </div>
-              <div className="description">
-                <p></p>
-              </div>
-            </div>
-          </div>
-          <div className="ui link card">
-            <div className="image tiny" >
-              <img src={ getFileBaseURL("system") + "travel.jpg"} className="ui fluid floated small image" name="travel" ></img>
-            </div>
-            <div className="content" >
-              <div className="header">Travel</div>
-              <div className="meta">
-                <span className="category">Count 123</span>
-              </div>
-              <div className="description">
-                <p></p>
-              </div>
-            </div>
-          </div>
-          <div className="ui link card">
-            <div className="image tiny" >
-              <img src={ getFileBaseURL("system") + "Assets.jpg"} className="ui fluid floated small image" name="assets" ></img>
-            </div>
-            <div className="content" >
-              <div className="header">Assets</div>
-              <div className="meta">
-                <span className="category">Count 123</span>
-              </div>
-              <div className="description">
-                <p></p>
-              </div>
-            </div>
-          </div>
-          <div className="ui link card">
-            <div className="image tiny" >
-              <img src={ getFileBaseURL("system") + "Unknown.jpg"} className="ui fluid floated small image" name="unknown" ></img>
-            </div>
-            <div className="content" >
-              <div className="header">Unknown</div>
-              <div className="meta">
-                <span className="category"></span>
-              </div>
-              <div className="description">
-                <p></p>
-              </div>
-            </div>
-          </div>
-          <div className="ui link card">
-            <div className="image tiny" >
-              <img src={ getFileBaseURL("system") + "Settings.png"} className="ui fluid floated small image" name="settings" ></img>
-            </div>
-            <div className="content" >
-              <div className="header">Settings</div>
-              <div className="meta">
-                <span className="category"></span>
-              </div>
-              <div className="description">
-                <p></p>
-              </div>
-            </div>
-          </div>
+          {CATEGORY_CARDS.map(card => this.renderCard(card))}
         </div>
         </div>
     );
