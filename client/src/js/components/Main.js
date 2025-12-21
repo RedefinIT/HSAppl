@@ -170,7 +170,6 @@ class Main extends Component {
 
 
 Main.propTypes = {
-  type: PropTypes.string.isRequired,
   dispatch: PropTypes.func.isRequired
 };
 
