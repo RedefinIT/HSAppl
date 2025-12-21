@@ -9,7 +9,7 @@ import { connect } from 'react-redux';
 
 import {indexNav} from '../actions/indexactions';
 import {getFileBaseURL} from '../Api';
-const HSFileUpload = require('./hsfileupload/hsfileupload');
+import HSFileUpload from './hsfileupload/hsfileupload';
 
 // Configuration for category cards
 const CATEGORY_CARDS = [
@@ -135,18 +135,6 @@ class Browse extends Component {
 
 
 Browse.propTypes = {
-  browseitem1: PropTypes.shape({
-    category: PropTypes.oneOfType([
-      PropTypes.string,
-      PropTypes.arrayOf(PropTypes.string)
-    ]),
-    label: PropTypes.string,
-    view: PropTypes.string.isRequired,
-    result: {
-      item: PropTypes.arrayOf(PropTypes.object),
-    },
-    addRoute: PropTypes.string
-  }).isRequired,
   dispatch: PropTypes.func.isRequired
 };
 
