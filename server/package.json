@@ -10,22 +10,8 @@
   },
   "author": "Govind Avireddi",
   "license": "ISC",
-<<<<<<< HEAD
-  "dependencies": {
-    "body-parser": "^1.15.2",
-    "elasticsearch": "^11.0.1",
-    "exif": "^0.6.0",
-    "express": "^4.14.0",
-    "googleapis": "^22.2.0",
-    "jsonwebtoken": "^8.5.1",
-    "lodash": "^4.13.1",
-    "multer": "^1.1.0",
-    "request": "^2.81.0",
-    "sharp": "^0.17.0"
-=======
   "engines": {
     "node": ">=22"
->>>>>>> 9f4c0a8 (new revamp)
   },
   "dependencies": {
     "axios": "^1.6.0",

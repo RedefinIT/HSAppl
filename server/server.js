@@ -3,26 +3,6 @@
  * Updated for environment variable support and modern Node.js practices
  */
 
-<<<<<<< HEAD
-const express = require("express");
-const restlayer = require('./RESTLayer');
-const homeServer = require('./homeserver/homeserver');
-const esclient = require('./elasticsearch/esclient');
-const bodyParser = require('body-parser');
-const child_process = require("./childprocess/childprocess");
-const directories = require('./categories/directories');
-const photos = require('./categories/photos');
-const digitallibrary = require('./categories/digitallibrary');
-const documents = require('./categories/documents');
-const google = require('./cloud/google');
-const messages = require('./categories/messages');
-const financials = require('./categories/financials');
-const contacts = require('./categories/contacts');
-
-const hssettings = require("./settings/settings");
-
-const app = express();
-=======
 'use strict';
 
 // Load environment variables first (before any other imports)
@@ -30,7 +10,6 @@ require('dotenv').config();
 
 const express = require('express');
 const bodyParser = require('body-parser');
->>>>>>> 9f4c0a8 (new revamp)
 
 // Application modules
 const restlayer = require('./RESTLayer');
@@ -86,19 +65,12 @@ app.get('/rest/photos', function(req, res) {
   console.log('GET /rest/photos: params:', req.params);
   console.log('GET /rest/photos: query:', req.query);
 
-<<<<<<< HEAD
-  const query = {"sort": [
-    {"import_date" : "desc"},
-    {"file_date" : "desc"}
-  ]};
-=======
   const query = {
     sort: [
       { import_date: 'desc' },
       { file_date: 'desc' }
     ]
   };
->>>>>>> 9f4c0a8 (new revamp)
 
   esclient.getItems('photos', query, function(err, items) {
     if (err) {
@@ -124,21 +96,11 @@ app.get('/rest/system', function(req, res) {
   res.json({ settings: {} });
 });
 
-<<<<<<< HEAD
-app.get('/rest/googleauthcallback', function(req, resp){
-
-  const code = req.query.code;
-  console.log("/rest/googleauthcallback: code: ", code);
-  // google.authorize2(code);
-
-
-=======
 // Google OAuth callback endpoint
 app.get('/rest/googleauthcallback', function(req, res) {
   const code = req.query.code;
   console.log('/rest/googleauthcallback: code received');
   res.json({ status: 'callback received' });
->>>>>>> 9f4c0a8 (new revamp)
 });
 
 // OAuth callback handler
