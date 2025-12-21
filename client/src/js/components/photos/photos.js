@@ -229,7 +229,7 @@ class Photos extends Component{
             <span className="text">Camera</span>
             <div className="menu" onClick={this.onCameraFilterClick}>
 
-              <div class="ui icon search input">
+              <div className="ui icon search input">
                 <i className="search icon"></i>
                 <input placeholder="Search tags..." type="text"></input>
               </div>

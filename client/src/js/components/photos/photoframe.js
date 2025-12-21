@@ -256,7 +256,7 @@ class PhotoFrame extends Component {
           </div>
           <div className="ui left icon input  loading">
             <input placeholder="Search..." type="text" onChange={this._onTagInput}></input>
-            <i class="search icon"></i>
+            <i className="search icon"></i>
           </div>
         </div>
       </div>

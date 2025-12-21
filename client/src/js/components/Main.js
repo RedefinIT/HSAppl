@@ -144,7 +144,7 @@ class Main extends Component {
                 <input className="prompt" placeholder="Search ..." type="text"></input>
                   <i className="search icon"></i>
               </div>
-              <div class="results"></div>
+              <div className="results"></div>
             </div>
           </h3>
           <div className="ui blue inverted basic section">

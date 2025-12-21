@@ -75,7 +75,7 @@ class FinancialItem extends Component {
     return (
       <div className="ui grid container">
         <div className="content">
-          <h3 class="ui header">Account Details</h3>
+          <h3 className="ui header">Account Details</h3>
           <a className="header">{account.item.bankname}  {account.item.accountnum} </a>
           <div className="meta">
             <span>Balance</span>
@@ -87,43 +87,43 @@ class FinancialItem extends Component {
             Additional Details
           </div>
 
-          <div class="ui hidden divider"></div>
-          <h3 class="ui header">Statements</h3>
+          <div className="ui hidden divider"></div>
+          <h3 className="ui header">Statements</h3>
           <a>
             <HSFileUpload caption="Upload statements" tag="bankstatements"/>
           </a>
-          <div class="ui list">
-            <div class="item">
-              <i class="map marker icon"></i>
-              <div class="content">
-                <a class="header">January 2017</a>
-                <div class="description">Statement for the month of January 2017.</div>
+          <div className="ui list">
+            <div className="item">
+              <i className="map marker icon"></i>
+              <div className="content">
+                <a className="header">January 2017</a>
+                <div className="description">Statement for the month of January 2017.</div>
               </div>
             </div>
-            <div class="item">
-              <i class="map marker icon"></i>
-              <div class="content">
-                <a class="header">December 2016</a>
-                <div class="description">Statement for the month of December 2016.</div>
+            <div className="item">
+              <i className="map marker icon"></i>
+              <div className="content">
+                <a className="header">December 2016</a>
+                <div className="description">Statement for the month of December 2016.</div>
               </div>
             </div>
-            <div class="item">
-              <i class="map marker icon"></i>
-              <div class="content">
-                <a class="header">November 2017</a>
-                <div class="description">Statement for the month of November 2016.</div>
+            <div className="item">
+              <i className="map marker icon"></i>
+              <div className="content">
+                <a className="header">November 2017</a>
+                <div className="description">Statement for the month of November 2016.</div>
               </div>
             </div>
-            <div class="item">
-              <i class="map marker icon"></i>
-              <div class="content">
-                <a class="header">October 2016</a>
-                <div class="description">Statement for the month of October 2016.</div>
+            <div className="item">
+              <i className="map marker icon"></i>
+              <div className="content">
+                <a className="header">October 2016</a>
+                <div className="description">Statement for the month of October 2016.</div>
               </div>
             </div>
           </div>
 
-          <h3 class="ui header">Other Documents</h3>
+          <h3 className="ui header">Other Documents</h3>
           <a>
             <HSFileUpload caption="Upload other documents" tag="bankmiscdocs"/>
           </a>
