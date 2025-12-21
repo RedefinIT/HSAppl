@@ -36,6 +36,7 @@ const routes = (
   <Router history={history}>
     <Routes>
       <Route path="/" element={<Main />}>
+        <Route index element={<Browse />} />
         <Route path="items" element={<Items />} />
         <Route path="assets" element={<Documents />} />
         <Route path="browse" element={<Browse />} />
