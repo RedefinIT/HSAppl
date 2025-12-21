@@ -2,7 +2,8 @@
  * Created by govind on 7/16/16.
  */
 import React from 'react';
-import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import { unstable_HistoryRouter as Router, Routes, Route } from 'react-router-dom';
+import history from '../RouteHistory';
 
 import Main from '../components/Main';
 import Travel from '../components/FolderView';
@@ -30,9 +31,9 @@ import Documents from '../components/documents/documents';
 import DocumentView from '../components/documents/documentview';
 import Items from '../components/items';
 
-// React Router v6: Routes component replaces Switch, element prop replaces component prop
+// React Router v6: Use unstable_HistoryRouter to work with custom history object
 const routes = (
-  <Router>
+  <Router history={history}>
     <Routes>
       <Route path="/" element={<Main />}>
         <Route path="items" element={<Items />} />
