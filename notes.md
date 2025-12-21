@@ -165,3 +165,22 @@ FIXED by Sep 15 2018
 
 
 
+Date: 21-12-2025
+Moving from ElasticSearch to ZincSearch.
+
+```
+# mkdir DATA/zinc
+
+# Replace 10001 with the uid from container `id`
+sudo setfacl -m u:10001:rwx /DATA/HomeServer/DATA/zinc
+sudo setfacl -d -m u:10001:rwx /DATA/HomeServer/DATA/zinc
+
+First time command to start zincsearch container:
+# sudo podman run -v /DATA/HomeServer/DATA/zinc:/data:Z -e ZINC_DATA_PATH="/data" -p 9200:4080 -e ZINC_FIRST_ADMIN_USER=admin -e ZINC_FIRST_ADMIN_PASSWORD=Complexpass#123 --name hszinc public.ecr.aws/zinclabs/zincsearch:latest
+
+username:: admin
+password: hs2025!?
+
+Subsequent time command to start zincsearch container:
+# sudo podman start a0118f860608
+```

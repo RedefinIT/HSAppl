@@ -15,8 +15,6 @@ var HomeServer = {
     esclient.initIndices(allIndices, function(){
 
     });
-
-
   },
 
   settings: function(){

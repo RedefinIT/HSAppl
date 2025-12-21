@@ -1,129 +1,230 @@
+const { google } = require('googleapis');
+require('dotenv').config(); // Load environment variables from .env file
 
-var google = require('googleapis');
-// var googleAuth = require('google-auth-library');
-var OAuth2 = google.auth.OAuth2;
+// Load OAuth2 credentials from environment variables
+const ClientId = process.env.GOOGLE_CLIENT_ID || "";
+const ClientSecret = process.env.GOOGLE_CLIENT_SECRET || "";
+const RedirectionUrl = process.env.GOOGLE_REDIRECT_URI || "http://localhost:3000/oauthCallback";
 
-
-const ClientId = "971270578758-mfmfamsug6d1iea5vad34ci767gprpgi.apps.googleusercontent.com";
-const ClientSecret = "U1XBeR_Q-veTpWSxfVsl-8hH";
-// const RedirectionUrl = "http://localhost:3000/oauthCallback";
-const RedirectionUrl = "http://localhost:3000/oauthCallback";
-
+// Optional: Load client secret from file if environment variables not set
+let CLIENT_SECRET_FILE = null;
+if (!ClientId || !ClientSecret) {
+  try {
+    CLIENT_SECRET_FILE = require('../client_secret.json');
+    console.log('Loading credentials from client_secret.json file');
+  } catch (error) {
+    console.warn('Warning: No environment variables or client_secret.json found');
+  }
+}
 
 exports.getAuthUrl = getAuthUrl;
 exports.authorize = authorize;
 
-function getOAuthClient () {
-  return new OAuth2(ClientId ,  ClientSecret, RedirectionUrl);
+/**
+ * Create and return OAuth2 client
+ */
+function getOAuthClient() {
+  // Prefer environment variables over file-based config
+  let clientId = ClientId;
+  let clientSecret = ClientSecret;
+  let redirectUri = RedirectionUrl;
+
+  // Fallback to client_secret.json if env vars not set
+  if ((!clientId || !clientSecret) && CLIENT_SECRET_FILE) {
+    clientId = CLIENT_SECRET_FILE.web.client_id;
+    clientSecret = CLIENT_SECRET_FILE.web.client_secret;
+    redirectUri = CLIENT_SECRET_FILE.web.redirect_uris[0];
+  }
+
+  if (!clientId || !clientSecret) {
+    throw new Error('Google OAuth2 credentials not configured. Please set GOOGLE_CLIENT_ID and GOOGLE_CLIENT_SECRET environment variables.');
+  }
+
+  return new google.auth.OAuth2(
+      clientId,
+      clientSecret,
+      redirectUri
+  );
 }
 
-function getAuthUrl () {
-  var oauth2Client = getOAuthClient();
-  // generate a url that asks permissions for Google+ and Google Calendar scopes
-  var scopes = [
+/**
+ * Generate authentication URL
+ */
+function getAuthUrl() {
+  const oauth2Client = getOAuthClient();
+
+  // Define OAuth2 scopes from environment or use defaults
+  const scopesEnv = process.env.GOOGLE_OAUTH_SCOPES;
+  const scopes = scopesEnv ? scopesEnv.split(',') : [
     'profile',
-    'https://www.googleapis.com/auth/plus.me',
+    'https://www.googleapis.com/auth/userinfo.email',
+    'https://www.googleapis.com/auth/userinfo.profile',
     'https://www.googleapis.com/auth/drive',
-    'https://mail.google.com/',
     'https://www.googleapis.com/auth/drive.photos.readonly',
     'https://www.googleapis.com/auth/contacts.readonly',
-    'https://www.googleapis.com/auth/plus.login',
-    'https://www.googleapis.com/auth/userinfo.email',
-    'https://www.googleapis.com/auth/userinfo.profile'
+    'https://mail.google.com/'
   ];
 
-  // approval_prompt: "force", is added to ensure refresh_token is always sent by Google
-  var url = oauth2Client.generateAuthUrl({
+  // Generate authentication URL
+  const url = oauth2Client.generateAuthUrl({
     access_type: 'offline',
-    approval_prompt: "force",
-    scope: scopes // If you only need one scope you can pass it as string
+    prompt: 'consent', // Forces refresh_token to be returned
+    scope: scopes
   });
 
   return url;
 }
 
-function authorize(code, callback) {
-  var oauth2Client = getOAuthClient();
+/**
+ * Authorize user with authorization code
+ * @param {string} code - Authorization code from OAuth callback
+ * @param {Function} callback - Callback function(error, result)
+ */
+async function authorize(code, callback) {
+  const oauth2Client = getOAuthClient();
 
-  // The refresh_token is only sent when the user initially authorizes your app with their account.
-  // So it the getToken function only returns it the first time (because you should store it).
-  // Added approval_prompt: "force" to the generateAuthUrl options, and I can get it every time.
-  // Without the approval_prompt you can go to the user google account security settings under
-  // "Apps with access to your account and remove HSAppl from the list
-  // Once you do that you will receive refresh token
+  try {
+    // Exchange authorization code for tokens
+    const { tokens } = await oauth2Client.getToken(code);
+    console.log('authorize: tokens received');
 
-  oauth2Client.getToken(code, function(err, tokens) {
-    // Now tokens contains an access_token and an optional refresh_token. Save them.
-    console.log("setAuthCode getToken callback: tokens: ", tokens);
+    // Set credentials
+    oauth2Client.setCredentials(tokens);
 
-    if(!err) {
-      oauth2Client.setCredentials(tokens);
+    // Get user information using Google People API (replaces deprecated Google+ API)
+    const oauth2 = google.oauth2({
+      version: 'v2',
+      auth: oauth2Client
+    });
 
-      // Now get the contact information available in Google
-      var plus = google.plus('v1');
+    const userInfo = await oauth2.userinfo.get();
+    console.log('User info retrieved for:', userInfo.data.email);
 
-      plus.people.get({
-        userId: 'me',
-        auth: oauth2Client
-      }, function (err, response) {
-        console.log("people: ", response);
-        console.log("people: err: ", err);
-        callback({"id": response.id, "accessdata": tokens, "details": response});
+    // Return user data
+    const result = {
+      id: userInfo.data.id,
+      accessdata: tokens,
+      details: userInfo.data
+    };
 
-      });
-      
-      
+    if (callback) callback(null, result);
+    return result;
 
-    }
-    else{
-
-    }
-  });
-
+  } catch (error) {
+    console.error('authorize: error:', error.message);
+    if (callback) callback(error);
+    throw error;
+  }
 }
 
-// function authorize(token, callback){
-function authorize1(code, callback){
+/**
+ * Alternative authorize function using client_secret.json file
+ * @param {string} code - Authorization code from OAuth callback
+ * @param {Function} callback - Callback function(error, result)
+ */
+async function authorizeWithClientSecret(code, callback) {
+  try {
+    const client_secret = CLIENT_SECRET_FILE || require('../client_secret.json');
+    console.log('Client secret loaded');
 
-  var client_secret = require("./client_secret.json");
+    const clientSecret = client_secret.web.client_secret;
+    const clientId = client_secret.web.client_id;
+    const redirectUri = client_secret.web.redirect_uris[0];
 
-  console.log(client_secret);
+    const oauth2Client = new google.auth.OAuth2(
+        clientId,
+        clientSecret,
+        redirectUri
+    );
 
-  console.log("authorize: code: ", code);
+    // Exchange authorization code for tokens
+    const { tokens } = await oauth2Client.getToken(code);
+    console.log('authorizeWithClientSecret: tokens received');
 
-  // Authorize a client with the loaded credentials, then call the
-  // Gmail API.
-  var clientSecret = client_secret.web.client_secret;
-  var clientId = client_secret.web.client_id;
+    // Set credentials
+    oauth2Client.setCredentials(tokens);
 
-  //IMP: for server side authorization, use 'postmessage' for redirect_uri
-  var oauth2Client = new OAuth2(clientId, clientSecret, 'postmessage');
+    // Get user information using OAuth2 API
+    const oauth2 = google.oauth2({
+      version: 'v2',
+      auth: oauth2Client
+    });
 
-  oauth2Client.getToken(code, function(err, tokens){
-    // Now tokens contains an access_token and an optional refresh_token. Save them.
-    console.log("authorize: getToken tokens: ", tokens);
-    console.log("authorize: getToken err: ", err);
-    if (!err) {
-      tokens.refresh_token = code;
-      oauth2Client.setCredentials(tokens);
+    const userInfo = await oauth2.userinfo.get();
+    console.log('User info retrieved for:', userInfo.data.email);
 
+    // Return user data
+    const result = {
+      id: userInfo.data.id,
+      accessdata: tokens,
+      details: userInfo.data
+    };
 
+    if (callback) callback(null, result);
+    return result;
 
-
-      // Now get the contact information available in Google
-      var plus = google.plus('v1');
-
-      plus.people.get({
-        userId: 'me',
-        auth: oauth2Client
-      }, function (err, response) {
-        console.log("people: ", response);
-        console.log("people: err: ", err);
-        callback({"id": response.id, "accessdata": tokens, "details": response});
-
-      });
-      
-    }
-  });
-
+  } catch (error) {
+    console.error('authorizeWithClientSecret: error:', error.message);
+    if (callback) callback(error);
+    throw error;
+  }
 }
+
+/**
+ * Refresh access token using refresh token
+ * @param {string} refreshToken - The refresh token
+ * @param {Function} callback - Callback function(error, tokens)
+ */
+async function refreshAccessToken(refreshToken, callback) {
+  const oauth2Client = getOAuthClient();
+
+  try {
+    oauth2Client.setCredentials({
+      refresh_token: refreshToken
+    });
+
+    // Refresh the access token
+    const { credentials } = await oauth2Client.refreshAccessToken();
+    console.log('Tokens refreshed successfully');
+
+    if (callback) callback(null, credentials);
+    return credentials;
+
+  } catch (error) {
+    console.error('refreshAccessToken: error:', error.message);
+    if (callback) callback(error);
+    throw error;
+  }
+}
+
+/**
+ * Get authenticated client for making API calls
+ * @param {Object} tokens - The stored tokens object
+ * @returns {OAuth2Client} Authenticated OAuth2 client
+ */
+function getAuthenticatedClient(tokens) {
+  const oauth2Client = getOAuthClient();
+  oauth2Client.setCredentials(tokens);
+  return oauth2Client;
+}
+
+/**
+ * Validate that OAuth2 credentials are configured
+ * @returns {boolean} True if credentials are available
+ */
+function validateCredentials() {
+  try {
+    getOAuthClient();
+    return true;
+  } catch (error) {
+    console.error('Credentials validation failed:', error.message);
+    return false;
+  }
+}
+
+// Export additional helper functions
+exports.authorizeWithClientSecret = authorizeWithClientSecret;
+exports.refreshAccessToken = refreshAccessToken;
+exports.getAuthenticatedClient = getAuthenticatedClient;
+exports.getOAuthClient = getOAuthClient;
+exports.validateCredentials = validateCredentials;

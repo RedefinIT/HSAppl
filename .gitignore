@@ -3,3 +3,20 @@ node_modules
 dist
 semantic
 uploads
+
+.env
+.env.local
+.env.*.local
+
+# Google OAuth secrets
+client_secret.json
+credentials.json
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+
+# OS files
+.DS_Store
+Thumbs.db

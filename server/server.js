@@ -1,7 +1,9 @@
 /**
  * Created by govind on 7/23/16.
+ * Updated for environment variable support and modern Node.js practices
  */
 
+<<<<<<< HEAD
 const express = require("express");
 const restlayer = require('./RESTLayer');
 const homeServer = require('./homeserver/homeserver');
@@ -20,66 +22,109 @@ const contacts = require('./categories/contacts');
 const hssettings = require("./settings/settings");
 
 const app = express();
+=======
+'use strict';
 
-// The below code is required to enable Cross Origin REST Calls
-// This is required as REST server listens on 3010 port
-// where as the front-end's server listens on 3000
+// Load environment variables first (before any other imports)
+require('dotenv').config();
+
+const express = require('express');
+const bodyParser = require('body-parser');
+>>>>>>> 9f4c0a8 (new revamp)
+
+// Application modules
+const restlayer = require('./RESTLayer');
+const homeServer = require('./homeserver/homeserver');
+const esclient = require('./elasticsearch/esclient');
+const child_process = require('./childprocess/childprocess');
+const hssettings = require('./settings/settings');
+
+// Category modules
+const directories = require('./categories/directories');
+const photos = require('./categories/photos');
+const digitallibrary = require('./categories/digitallibrary');
+const documents = require('./categories/documents');
+const financials = require('./categories/financials');
+const messages = require('./categories/messages');
+const contacts = require('./categories/contacts');
+
+// Cloud services
+const google = require('./cloud/google');
+
+// Configuration from environment variables
+const PORT = process.env.PORT || 3000;
+const NODE_ENV = process.env.NODE_ENV || 'development';
+const ALLOWED_ORIGINS = process.env.ALLOWED_ORIGINS || '*';
+
+const app = express();
+
+// Middleware: CORS configuration
 app.use(function(req, res, next) {
-  res.header("Access-Control-Allow-Origin", "*");
-  res.header("Access-Control-Allow-Headers", "Origin, X-Requested-With, Content-Type, Accept");
+  res.header('Access-Control-Allow-Origin', ALLOWED_ORIGINS);
+  res.header('Access-Control-Allow-Headers', 'Origin, X-Requested-With, Content-Type, Accept, Authorization');
+  res.header('Access-Control-Allow-Methods', 'GET, POST, PUT, DELETE, OPTIONS');
   next();
 });
 
-// parse application/json
-// To parse body coming with POST requests
-// Without this body will not be accessible in POST request handlers
-app.use(bodyParser.json());
+// Middleware: Parse application/json
+// Required to parse body in POST requests
+app.use(bodyParser.json({ limit: '50mb' }));
+app.use(bodyParser.urlencoded({ extended: true, limit: '50mb' }));
 
+// Request logging middleware (development only)
+if (NODE_ENV === 'development') {
+  app.use((req, res, next) => {
+    console.log(`[${new Date().toISOString()}] ${req.method} ${req.path}`);
+    next();
+  });
+}
 
-/************************ GET FUNCTIONS  *************************************/
+/************************ GET ROUTES *************************************/
 
-//TODO: need to get rid of this function and use a generic function instead
-app.get('/rest/photos', function(req, resp){
-  console.log("get /rest/photos: req: ", req.params);
-  console.log("get /rest/photos: req: ", req.query);
+// Legacy photos endpoint - TODO: refactor to use generic endpoint
+app.get('/rest/photos', function(req, res) {
+  console.log('GET /rest/photos: params:', req.params);
+  console.log('GET /rest/photos: query:', req.query);
 
+<<<<<<< HEAD
   const query = {"sort": [
     {"import_date" : "desc"},
     {"file_date" : "desc"}
   ]};
+=======
+  const query = {
+    sort: [
+      { import_date: 'desc' },
+      { file_date: 'desc' }
+    ]
+  };
+>>>>>>> 9f4c0a8 (new revamp)
 
   esclient.getItems('photos', query, function(err, items) {
-    // resp.json({items: [{key: 1, desc: "desc1"}, {key: 2, desc: "desc2"}, {key: 3, desc: "desc3"}]});
     if (err) {
-      resp.json({error: err});
+      res.status(500).json({ error: err.message || err });
     } else {
-      console.log("server: /rest/photos items[0]: ", items[0]);
-      resp.json({items: items});
+      console.log('server: /rest/photos items count:', items.length);
+      res.json({ items: items });
     }
   });
 });
 
 // TODO: To be deleted 4/21/2018
-app.get('/rest/photo', function(req, resp){
-  console.log("get /rest/photo: req: ", req.params);
-  console.log("get /rest/photo: req: ", req.query);
-
-  resp.json({photo: {}});
-
-
+app.get('/rest/photo', function(req, res) {
+  console.log('GET /rest/photo: params:', req.params);
+  console.log('GET /rest/photo: query:', req.query);
+  res.json({ photo: {} });
 });
 
 // TODO: To be deleted 4/21/2018
-// For files like photos that come with the application
-app.get('/rest/system', function(req, resp){
-  console.log("get /rest/system: req.params: ", req.params);
-  console.log("get /rest/system: req.query: ", req.query);
-
-  resp.json({settings: {}});
-
-
+app.get('/rest/system', function(req, res) {
+  console.log('GET /rest/system: params:', req.params);
+  console.log('GET /rest/system: query:', req.query);
+  res.json({ settings: {} });
 });
 
+<<<<<<< HEAD
 app.get('/rest/googleauthcallback', function(req, resp){
 
   const code = req.query.code;
@@ -87,419 +132,400 @@ app.get('/rest/googleauthcallback', function(req, resp){
   // google.authorize2(code);
 
 
+=======
+// Google OAuth callback endpoint
+app.get('/rest/googleauthcallback', function(req, res) {
+  const code = req.query.code;
+  console.log('/rest/googleauthcallback: code received');
+  res.json({ status: 'callback received' });
+>>>>>>> 9f4c0a8 (new revamp)
 });
 
-app.get('/oauthCallback', function(req, resp){
-  console.log("app.get /oauthCallback ", req.query.code);
+// OAuth callback handler
+app.get('/oauthCallback', function(req, res) {
+  console.log('app.get /oauthCallback - code received');
 
-  google.authorize(req.query.code, function(profiledata){
+  google.authorize(req.query.code, function(err, profiledata) {
+    if (err) {
+      console.error('/oauthCallback error:', err);
+      return res.status(500).json({ error: 'Authorization failed', details: err.message });
+    }
 
-    console.log("profiledata: ", profiledata);
+    console.log('profiledata received for user:', profiledata.id);
 
-    esclient.addItem("accounts", {"network": "google", "access_data": profiledata.accessdata, "contact_data": profiledata.details, "scopes": ["email", "drive", "photos", "videos"]}, profiledata.id, function(err, result){
-      console.log("/oauthCallback result ", result);
-      resp.json({status: 'added', result: result});
-    });
-
-
-
+    esclient.addItem(
+        'accounts',
+        {
+          network: 'google',
+          access_data: profiledata.accessdata,
+          contact_data: profiledata.details,
+          scopes: ['email', 'drive', 'photos', 'videos']
+        },
+        profiledata.id,
+        function(err, result) {
+          if (err) {
+            console.error('/oauthCallback addItem error:', err);
+            return res.status(500).json({ error: 'Failed to save account', details: err.message });
+          }
+          console.log('/oauthCallback result:', result);
+          res.json({ status: 'added', result: result });
+        }
+    );
   });
-
 });
 
-/************************ POST FUNCTIONS *************************************/
+/************************ POST ROUTES *************************************/
 
-// File-server implementation using this below line
-// app.use( express.static('/home/govind/HomeServer/storage/staging'));
+// File upload handler
+app.post('/rest/hsfileupload', function(req, res) {
+  console.log('POST /rest/hsfileupload - files:', req.files);
 
-//app.post('/rest/hsfileupload', upload.array('file'), function(req,res){
-app.post('/rest/hsfileupload', function(req,res){
-
-  console.log("#############$$$$$$$$$$$FILES", req.files);
-
-  return;
-  
-  restlayer.fileUploadHandler(req, res, function (err, req, res) {
-
-    console.log("#$$$$$$ RESP: ", req.files);
-    //console.log("#$$$$$$ RESP: ", resp);
-
-    res.end("File uploaded.");
+  restlayer.fileUploadHandler(req, res, function(err, req, res) {
+    if (err) {
+      console.error('File upload error:', err);
+      return res.status(500).json({ error: 'File upload failed', details: err.message });
+    }
+    console.log('File uploaded successfully:', req.files);
+    res.json({ status: 'success', message: 'File uploaded.' });
   });
 });
-
-
 
 // Get collection of items from any specified index
-// Items can be photos, contacts, documents etc
-// TODO: restructure the flow for reducing repeated code 4/21/2018
-// list of items for photos should include id, file_date, orgfilename, mimetype, container
-// list of items for other category should include?
-app.post('/rest/index/items', function(req, resp){
+app.post('/rest/index/items', function(req, res) {
+  console.log('POST /rest/index/items: category:', req.body.category);
+  console.log('POST /rest/index/items: query:', req.body.query);
 
-  //TODO: There is a bug in this function. To reproduce go to Phase2->System Settings and server.js crashes. dt: 9Jun2018
-  console.log("post /rest/index/items: req: ", req.body);
-  console.log("post /rest/index/items: req.body.query: ", req.body.query);
+  const index = esclient.getIndexForCategory(req.body.category);
+  const fields = esclient.getListFieldsForCategory(req.body.category);
 
-  var index = esclient.getIndexForCategory(req.body.category);
-  console.log("post /rest/index/items: index: ", index);
+  // Route to appropriate category handler
+  switch (req.body.category) {
+    case 'directories':
+      directories.getitems(req.body.params, req.body.query, fields, function(err, result) {
+        if (err) {
+          return res.status(500).json({ error: err, result: { items: [] } });
+        }
+        console.log('server: /rest/index/items: directories count:', result.items?.length || 0);
+        res.json({ result: result });
+      });
+      break;
 
-  var fields = esclient.getListFieldsForCategory(req.body.category);
+    case 'photos':
+      photos.getitems(req.body.params, req.body.query, fields, function(err, result) {
+        if (err) {
+          return res.status(500).json({ error: err, result: { items: [] } });
+        }
+        console.log('server: /rest/index/items: photos count:', result.items?.length || 0);
+        res.json({ result: result });
+      });
+      break;
 
-  if(req.body.category === 'directories') {
+    case 'digitallibrary':
+      digitallibrary.getitems(req.body.params, req.body.query, fields, function(err, result) {
+        if (err) {
+          return res.status(500).json({ error: err, result: { itemsData: [] } });
+        }
+        console.log('server: /rest/index/items: digitallibrary count:', result.items?.length || 0);
+        res.json({ result: result });
+      });
+      break;
 
-    directories.getitems(req.body.params, req.body.query, fields, function(err, result) {
-      if (err) {
-        resp.json({error: err, result: {items: []}});
-      } else {
-        console.log("server: /rest/index/items: cards", result);
-        resp.json({result: result});
-      }
-    });
+    case 'settings':
+      hssettings.getSettings(index, req.body.params, req.body.query, fields, function(err, result) {
+        if (err) {
+          return res.status(500).json({ error: err });
+        }
+        console.log('server: settings returned');
+        res.json({ result: result });
+      });
+      break;
 
-    return;
+    case 'financials':
+      financials.getAccounts(req.body.params, req.body.query, fields, function(err, result) {
+        if (err) {
+          return res.status(500).json({ error: err });
+        }
+        console.log('server: financials returned');
+        res.json({ result: result });
+      });
+      break;
+
+    case 'contacts':
+      contacts.getContacts(req.body.params, req.body.query, fields, function(err, result) {
+        if (err) {
+          return res.status(500).json({ error: err });
+        }
+        console.log('server: contacts returned');
+        res.json({ result: result });
+      });
+      break;
+
+    default:
+      res.status(400).json({ error: 'Unknown category: ' + req.body.category });
   }
-  else if (req.body.category === 'photos') {
-
-    photos.getitems(req.body.params, req.body.query, fields, function(err, result) {
-      if (err) {
-        resp.json({error: err, result: {items: []}});
-      } else {
-        console.log("server: /rest/index/items: photos", result);
-        resp.json({result: result});
-      }
-    });
-
-    return;
-  }
-  else if (req.body.category === 'digitallibrary') {
-
-    digitallibrary.getitems(req.body.params, req.body.query, fields, function(err, result) {
-      if (err) {
-        resp.json({error: err, result: {itemsData: []}});
-      } else {
-        console.log("server: /rest/index/items: digitallibrary", result);
-        resp.json({result: result});
-      }
-    });
-
-    return;
-
-  } else if (req.body.category === 'settings') {
-    
-    hssettings.getSettings(index, req.body.params, req.body.query, fields, function(err, result){
-
-      console.log("server: loadSettings returned: ",result);
-      resp.json({"result": result});
-    });
-    
-    return;
-  }
-  else if(index == "financials") {
-
-    console.log("post /rest/index/items financials");
-
-    financials.getAccounts(req.body.params, req.body.query, fields, function(err, result){
-      console.log("server: loadSettings returned: ",result);
-      resp.json({"result": result});
-    });
-
-    return;
-  }
-  else if(index == "contacts") {
-
-    console.log("post /rest/index/items contacts");
-
-    contacts.getContacts(req.body.params, req.body.query, fields, function(err, result){
-      console.log("server: contacts.getContacts: returned: ",JSON.stringify(result));
-      resp.json({"result": result});
-    });
-
-    return;
-  }
-
-  // esclient.getItems(index, req.body.params, req.body.query, fields, function(err, result) {
-  //   if (err) {
-  //     resp.json({error: err, result: {items: []}});
-  //   } else {
-  //     console.log("server: /rest/index/items: ", result);
-  //     resp.json({result: {itemsData: result}});
-  //   }
-  // });
 });
 
+// Get documents/items
+app.post('/rest/documents/items', function(req, res) {
+  console.log('POST /rest/documents/items: category:', req.body.category);
+  console.log('POST /rest/documents/items: query:', req.body.query);
 
-// Get collection of items from any specified index
-// Items can be photos, contacts, documents etc
-// TODO: restructure the flow for reducing repeated code 4/21/2018
-// list of items for photos should include id, file_date, orgfilename, mimetype, container
-// list of items for other category should include?
-app.post('/rest/documents/items', function(req, resp){
-
-  console.log("post /rest/documents/items: req: ", req.body);
-  console.log("post /rest/documents/items: req.body.query: ", req.body.query);
-
-  // var index = esclient.getIndexForCategory(req.body.category);
-  // console.log("post /rest/documents/items: index: ", index);
-
-  var fields = esclient.getListFieldsForCategory(req.body.category);
+  const fields = esclient.getListFieldsForCategory(req.body.category);
 
   if (req.body.category === 'photos') {
-
     photos.getitems(req.body.params, req.body.query, fields, function(err, result) {
       if (err) {
-        resp.json({error: err, result: {items: []}});
-      } else {
-        console.log("server: /rest/documents/items: photos", JSON.stringify(result));
-        resp.json({result: result});
+        return res.status(500).json({ error: err, result: { items: [] } });
       }
+      console.log('server: /rest/documents/items: photos returned');
+      res.json({ result: result });
     });
-
-  }
-  else {
+  } else {
     documents.getitems(req.body.params, req.body.query, fields, function(err, result) {
       if (err) {
-        resp.json({error: err, result: {items: []}});
-      } else {
-        console.log("server: /rest/documents/items: documents", JSON.stringify(result));
-        resp.json({result: result});
+        return res.status(500).json({ error: err, result: { items: [] } });
       }
+      console.log('server: /rest/documents/items: documents returned');
+      res.json({ result: result });
     });
   }
-
-
-
-
-  // esclient.getItems(index, req.body.params, req.body.query, fields, function(err, result) {
-  //   if (err) {
-  //     resp.json({error: err, result: {items: []}});
-  //   } else {
-  //     console.log("server: /rest/index/items: ", result);
-  //     resp.json({result: {itemsData: result}});
-  //   }
-  // });
 });
 
-// Get filter parameters for a given category type
-// TODO: Try another approach for querying filters 4/21/2018
-// app.post('/rest/index/items/filters', function(req, resp){
-//
-//   // TODO: temporarily commenting this function code
-//   return;
-//
-//   console.log("post /rest/index/items/filters: req: ", req.body);
-//
-//   var index = esclient.getIndexForCategory(req.body.category);
-//
-//   // esclient.getFilterItems("photos", "exif.Exif IFD0.Model", function(result) {
-//   esclient.getFilterItems(index, "exif.Exif IFD0.Model", function(result) {
-//     // resp.json({items: [{key: 1, desc: "desc1"}, {key: 2, desc: "desc2"}, {key: 3, desc: "desc3"}]});
-//     console.log("server: /rest/photos items[0]: ", result);
-//     resp.json({camera: result});
-//   });
-// });
+// Get item by category and ID
+app.post('/rest/category/:category', function(req, res) {
+  console.log('POST /rest/category/:category:', req.params.category);
+  console.log('POST /rest/category/:category: body:', req.body);
 
-// Get item of category specified by :category
-app.post('/rest/category/:category', function(req, resp){
-  console.log("post /rest/category/:category: req.params.category: ", req.params.category);
-  console.log("post /rest/category/:category: req: ", req.body);
-  
+  const index = esclient.getIndexForCategory(req.params.category);
 
-  if(req.params.category === 'messages') {
-    
+  esclient.getItem(index, req.body.id, function(err, result) {
+    if (err) {
+      return res.status(500).json({ error: err.message || err });
+    }
+    console.log('result returned for ID:', req.body.id);
+    res.json({ result: result });
+  });
+});
+
+// Add item with Google OAuth
+app.post('/rest/add', function(req, res) {
+  console.log('/rest/add req:', req.body);
+
+  google.authorize(req.body.item, function(err, profiledata) {
+    if (err) {
+      return res.status(500).json({ error: 'Authorization failed', details: err.message });
+    }
+
+    console.log('profiledata received');
+
+    esclient.addItem(
+        req.body.category,
+        {
+          network: 'google',
+          access_data: profiledata.accessdata,
+          contact_data: profiledata.details,
+          scopes: ['email', 'drive', 'photos', 'videos']
+        },
+        profiledata.id,
+        function(err, result) {
+          if (err) {
+            return res.status(500).json({ error: 'Failed to add item', details: err.message });
+          }
+          console.log('/rest/add result:', result);
+          res.json({ status: 'added', result: result });
+        }
+    );
+  });
+});
+
+// Add item (non-OAuth)
+app.post('/rest/add_1', function(req, res) {
+  console.log('/rest/add_1 req:', req.body);
+
+  const { category, data } = req.body;
+
+  console.log('/rest/add_1 category:', category);
+
+  switch (category) {
+    case 'directories':
+      directories.addItem(data, function(err, result) {
+        if (err) {
+          return res.status(500).json({ error: err.message || err });
+        }
+        res.json({ status: 'added', result: result });
+      });
+      break;
+
+    case 'financials':
+      financials.addAccount(data, function(err, result) {
+        if (err) {
+          return res.status(500).json({ error: err.message || err });
+        }
+        res.json({ status: 'added', result: result });
+      });
+      break;
+
+    case 'contacts':
+      contacts.addContact(data, function(err, result) {
+        if (err) {
+          return res.status(500).json({ error: err.message || err });
+        }
+        res.json({ status: 'added', result: result });
+      });
+      break;
+
+    default:
+      res.status(400).json({ error: 'Unknown category: ' + category });
   }
-  console.log("post /rest/category/:category: FUNCTION NOT IMPLEMENTED!!!");
+});
 
-  // resp.json({error: "Function not implemented!!!"});
-  //
-  // // TODO: Need to complete the implementation for this function
-  let index = esclient.getIndexForCategory(req.params.category);
-  esclient.getItem(index, req.body.id, function(err, result){
+// Update item
+app.post('/rest/updateitem', function(req, res) {
+  console.log('/rest/updateitem req:', req.body);
+
+  const { category, id, data } = req.body;
+
+  console.log('/rest/updateitem data:', JSON.stringify(data));
+
+  // TODO: Implement update logic
+  res.json({ status: 'not_implemented', message: 'Update functionality pending' });
+});
+
+// Process item (perform action)
+app.post('/rest/processitem', function(req, res) {
+  console.log('/rest/processitem req:', req.body);
+
+  const { category, id, action } = req.body;
+
+  console.log('/rest/processitem action:', JSON.stringify(action));
+
+  if (category === 'messages') {
+    messages.processMessage(id, action, function(err, result) {
       if (err) {
-        resp.json({error: err});
-      } else {
-        console.log("result: ", result);
-        resp.json({result: result});
+        console.error('/rest/processitem error:', err);
+        return res.status(500).json({ error: err.message || err });
       }
-
-  });
-  // esclient.getItems(req.body.category, req.body.params, req.body.query, function(err, result) {
-  //   // resp.json({items: [{key: 1, desc: "desc1"}, {key: 2, desc: "desc2"}, {key: 3, desc: "desc3"}]});
-  //   if (err) {
-  //     resp.json({error: err});
-  //   } else {
-  //     console.log("server: /rest/contacts items[0]: ", result);
-  //     resp.json({result: result});
-  //   }
-  // });
+      console.log('/rest/processitem messages.processMessage returned result');
+      res.json({ status: 'processed', result: result });
+    });
+  } else {
+    res.status(400).json({ error: 'Category not supported for processing' });
+  }
 });
 
+// Delete item
+app.post('/rest/deleteitem', function(req, res) {
+  console.log('/rest/deleteitem req:', req.body);
 
+  const { category, id } = req.body;
 
-app.post('/rest/add', function(req, resp){
-  console.log("/rest/add req ", req.body);
-
-  google.authorize(req.body.item, function(profiledata){
-
-    console.log("profiledata: ", profiledata);
-
-    let body = req.body;
-
-    esclient.addItem(body.category, {"network": "google", "access_data": profiledata.accessdata, "contact_data": profiledata.details, "scopes": ["email", "drive", "photos", "videos"]}, profiledata.id, function(err, result){
-      console.log("/rest/add result ", result);
-      resp.json({status: 'added', result: result});
-    });
-
+  esclient.deleteItem(category, id, function(err, result) {
+    if (err) {
+      return res.status(500).json({ error: err.message || err });
+    }
+    res.json({ id: id, status: 'deleted', result: result });
   });
 });
 
-// TODO: The rest URL /rest/add_1 should soon to be moved to /rest/add
-app.post('/rest/add_1', function(req, resp){
-  console.log("/rest/add_1 req ", req.body);
+// Financial accounts list
+app.post('/rest/accounts/list', function(req, res) {
+  console.log('POST /rest/accounts/list: req:', req.body);
 
-  const {category, data} = req.body;
-
-  console.log('/rest/add_1 category: ', category);
-  console.log('/rest/add_1 data: ', data);
-
-  if(category==='directories') {
-    directories.addItem(data, function(err, result){
-      resp.json({});
-    });
-  }
-  else if(category==='financials') {
-    financials.addAccount(data, function(err, result){
-      resp.json({});
-    });
-  }
-  else if(category==='contacts') {
-    contacts.addContact(data, function(err, result){
-      resp.json({});
-    });
-  }
-
-});
-
-
-
-app.post('/rest/updateitem', function(req, resp){
-  console.log("/rest/updateitem req ", req.body);
-
-  let body = req.body;
-  let data = body.data;
-
-  console.log("/rest/updateitem data: ", JSON.stringify(data));
-
-  // esclient.deleteItem(body.category, body.id, function(err, result){
-  //   resp.json({id: body.id, status: 'deleted', result: result});
-  // });
-
-
-});
-
-app.post('/rest/processitem', function(req, resp){
-  console.log("/rest/processitem req ", req.body);
-
-  let body = req.body;
-  let action = body.action;
-
-  console.log("/rest/processitem data: ", JSON.stringify(action));
-
-
-
-  if(req.body.category === "messages") {
-    // TODO: Act on the specified item based on the specified action and return the result
-    messages.processMessage(req.body.id, req.body.action, function(err, result){
-      console.log("/rest/processitem messages.processMessage returned result: ", result);
-      console.log("/rest/processitem messages.processMessage returned err: ", err);
-
-    });
-    
-  }
-
-
-
-});
-
-app.post('/rest/deleteitem', function(req, resp){
-  console.log("/rest/deleteitem req ", req.body);
-
-  let body = req.body;
-
-  esclient.deleteItem(body.category, body.id, function(err, result){
-    resp.json({id: body.id, status: 'deleted', result: result});
-  });
-
-
-});
-
-// This below function is not being used
-app.post('/oauthCallback', function(req, resp){
-  console.log("app.post /oauthCallback ", req.query.code);
-
-  google.authorize(req.query.code, function(profiledata){
-
-    console.log("profiledata: ", profiledata);
-
-    let body = req.body;
-
-    esclient.addItem(body.category, {"network": "google", "access_data": profiledata.accessdata, "contact_data": profiledata.details, "scopes": ["email", "drive", "photos", "videos"]}, profiledata.id, function(err, result){
-      console.log("/oauthCallback result ", result);
-      resp.json({status: 'added', result: result});
-    });
-
-
-
-  });
-
-
-});
-
-//Financials
-app.post('/rest/accounts/list', function(req, resp){
-
-  console.log("post /rest/accounts/list: req: ", req.body);
-  console.log("post /rest/accounts/list: req.body.query: ", req.body.query);
-
-  var fields = esclient.getListFieldsForCategory("financials");
-
+  const fields = esclient.getListFieldsForCategory('financials');
 
   financials.getAccounts(req.body.params, req.body.query, fields, function(err, result) {
     if (err) {
-      resp.json({error: err, result: {items: []}});
-    } else {
-      console.log("server: /rest/accounts/list: accounts", JSON.stringify(result));
-      resp.json(result);
+      return res.status(500).json({ error: err, result: { items: [] } });
     }
+    console.log('server: /rest/accounts/list: accounts returned');
+    res.json(result);
   });
-
 });
 
+/************************ ERROR HANDLING *************************************/
 
-
-//app.post('/rest/hsfileupload', function(req,res){
-//  console.log(req);
-//  console.log(req.file);
-//  console.log(req.files);
-//
-//  upload(req,res,function(err){
-//    console.log("########################", err);
-//    res.end("File uploaded.");
-//  })
-//});
-
-homeServer.init();
-restlayer.init();
-
-var urls = hssettings.getNetworkConnectionURLs();
-
-console.log("############## ", urls);
-// esclient.getFilterItems("photos", "exif.Exif IFD0.Model", function(res){
-//   console.log("getFilterItems", JSON.stringify(res));
-// });
-
-// child_process.triggerFileDigest();
-
-app.listen(3000,function(){
-  console.log("Working on port 3000");
+// 404 handler
+app.use((req, res) => {
+  res.status(404).json({ error: 'Not Found', path: req.path });
 });
+
+// Global error handler
+app.use((err, req, res, next) => {
+  console.error('Unhandled error:', err);
+  res.status(500).json({
+    error: 'Internal Server Error',
+    message: NODE_ENV === 'development' ? err.message : 'An error occurred'
+  });
+});
+
+/************************ INITIALIZATION *************************************/
+
+// Validate critical environment variables
+function validateEnvironment() {
+  const requiredVars = ['GOOGLE_CLIENT_ID', 'GOOGLE_CLIENT_SECRET'];
+  const missing = requiredVars.filter(varName => !process.env[varName]);
+
+  if (missing.length > 0) {
+    console.warn('⚠️  WARNING: Missing environment variables:', missing.join(', '));
+    console.warn('⚠️  Some features may not work properly. Please check your .env file.');
+  }
+
+  console.log('✓ Environment:', NODE_ENV);
+  console.log('✓ Port:', PORT);
+  console.log('✓ CORS Origins:', ALLOWED_ORIGINS);
+}
+
+// Initialize application
+async function initializeApp() {
+  try {
+    console.log('🚀 Starting HomeServer Application...');
+
+    // Validate environment
+    validateEnvironment();
+
+    // Initialize modules
+    console.log('📦 Initializing modules...');
+    await homeServer.init();
+    await restlayer.init();
+
+    // Get network connection URLs
+    const urls = hssettings.getNetworkConnectionURLs();
+    console.log('🔗 Network URLs:', urls);
+
+    // Start server
+    app.listen(PORT, function() {
+      console.log(`✅ Server running on port ${PORT}`);
+      console.log(`🌐 Environment: ${NODE_ENV}`);
+      console.log(`📍 API URL: http://localhost:${PORT}/rest`);
+
+      if (NODE_ENV === 'development') {
+        console.log('\n📝 Available endpoints:');
+        console.log('   GET  /rest/photos');
+        console.log('   GET  /oauthCallback');
+        console.log('   POST /rest/index/items');
+        console.log('   POST /rest/documents/items');
+        console.log('   POST /rest/add');
+        console.log('   POST /rest/deleteitem');
+        console.log('   POST /rest/accounts/list');
+      }
+    });
+
+  } catch (error) {
+    console.error('❌ Failed to initialize application:', error);
+    process.exit(1);
+  }
+}
+
+// Handle graceful shutdown
+process.on('SIGTERM', () => {
+  console.log('🛑 SIGTERM received, shutting down gracefully...');
+  process.exit(0);
+});
+
+process.on('SIGINT', () => {
+  console.log('🛑 SIGINT received, shutting down gracefully...');
+  process.exit(0);
+});
+
+// Start the application
+initializeApp();

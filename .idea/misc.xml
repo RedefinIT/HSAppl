@@ -10,9 +10,12 @@
       </MavenGeneralSettings>
     </option>
   </component>
+<<<<<<< HEAD
   <component name="WebPackConfiguration">
     <option name="mode" value="DISABLED" />
   </component>
+=======
+>>>>>>> 9f4c0a8 (new revamp)
   <component name="masterDetails">
     <states>
       <state key="ProjectJDKs.UI">

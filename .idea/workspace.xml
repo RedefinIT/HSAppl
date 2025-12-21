@@ -12,6 +12,7 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="0cdaee3a-8cd8-49b0-8f15-60c79c62db24" name="Default" comment="">
+<<<<<<< HEAD
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/client/.babelrc" beforeDir="false" afterPath="$PROJECT_DIR$/client/.babelrc" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/client/package-lock.json" beforeDir="false" afterPath="$PROJECT_DIR$/client/package-lock.json" afterDir="false" />
@@ -47,6 +48,27 @@
       <change beforePath="$PROJECT_DIR$/client/src/js/components/settings/settings_29Oct2017.js" beforeDir="false" afterPath="$PROJECT_DIR$/client/src/js/components/settings/settings_29Oct2017.js" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/client/src/js/components/videos/videos.js" beforeDir="false" afterPath="$PROJECT_DIR$/client/src/js/components/videos/videos.js" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/client/src/js/config/routes.js" beforeDir="false" afterPath="$PROJECT_DIR$/client/src/js/config/routes.js" afterDir="false" />
+=======
+      <change afterPath="$PROJECT_DIR$/homeserver.sh" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/server/.env" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/server/client_ids.js" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/server/cloud/google_old.js" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/server/elasticsearch/esIndicesConfig_ES.js" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/server/elasticsearch/esclient_ES.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.gitignore" beforeDir="false" afterPath="$PROJECT_DIR$/.gitignore" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/misc.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/misc.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/notes.md" beforeDir="false" afterPath="$PROJECT_DIR$/notes.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/populate_ES.sh" beforeDir="false" afterPath="$PROJECT_DIR$/server/populate_ES.sh" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/server/cloud/client_ids.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/server/cloud/client_secret.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/server/cloud/google.js" beforeDir="false" afterPath="$PROJECT_DIR$/server/cloud/google.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/server/elasticsearch/esIndicesConfig.js" beforeDir="false" afterPath="$PROJECT_DIR$/server/elasticsearch/esIndicesConfig.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/server/elasticsearch/esclient.js" beforeDir="false" afterPath="$PROJECT_DIR$/server/elasticsearch/esclient.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/server/homeserver/homeserver.js" beforeDir="false" afterPath="$PROJECT_DIR$/server/homeserver/homeserver.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/server/package.json" beforeDir="false" afterPath="$PROJECT_DIR$/server/package.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/server/server.js" beforeDir="false" afterPath="$PROJECT_DIR$/server/server.js" afterDir="false" />
+>>>>>>> 9f4c0a8 (new revamp)
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -56,8 +78,14 @@
   <component name="CreatePatchCommitExecutor">
     <option name="PATCH_PATH" value="" />
   </component>
+<<<<<<< HEAD
   <component name="FavoritesManager">
     <favorites_list name="HSAppl" />
+=======
+  <component name="EmbeddingIndexingInfo">
+    <option name="cachedIndexableFilesCount" value="495" />
+    <option name="fileBasedEmbeddingIndicesEnabled" value="true" />
+>>>>>>> 9f4c0a8 (new revamp)
   </component>
   <component name="FileTemplateManagerImpl">
     <option name="RECENT_TEMPLATES">
@@ -135,11 +163,15 @@
     <detection-done>true</detection-done>
     <sorting>DEFINITION_ORDER</sorting>
   </component>
+  <component name="ProjectColorInfo">{
+  &quot;associatedIndex&quot;: 3
+}</component>
   <component name="ProjectFrameBounds">
     <option name="y" value="28" />
     <option name="width" value="1920" />
     <option name="height" value="1018" />
   </component>
+<<<<<<< HEAD
   <component name="ProjectId" id="1ztUiu2lYdsV8y1FawGqUKxXtV5" />
   <component name="ProjectInspectionProfilesVisibleTreeState">
     <entry key="Project Default">
@@ -173,6 +205,9 @@
     </entry>
   </component>
   <component name="ProjectLevelVcsManager" settingsEditedManually="true" />
+=======
+  <component name="ProjectId" id="21M3ZEVpHEmS1rhCQaz48kmTfqg" />
+>>>>>>> 9f4c0a8 (new revamp)
   <component name="ProjectView">
     <navigator currentView="ProjectPane" proportions="" version="1">
       <flattenPackages />
@@ -470,6 +505,7 @@
   <component name="ProjectViewState">
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
+<<<<<<< HEAD
   </component>
   <component name="PropertiesComponent">
     <property name="HbShouldOpenHtmlAsHb" value="" />
@@ -489,23 +525,49 @@
     <property name="settings.editor.selected.configurable" value="Settings.JavaScript" />
     <property name="ts.external.directory.path" value="$APPLICATION_HOME_DIR$/plugins/JavaScriptLanguage/jsLanguageServicesImpl/external" />
     <property name="vue.rearranger.settings.migration" value="true" />
+=======
+>>>>>>> 9f4c0a8 (new revamp)
   </component>
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
+    &quot;com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultModelSelectionForGA.v1&quot;: &quot;true&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;master&quot;,
+    &quot;javascript.preferred.runtime.type.id&quot;: &quot;node&quot;,
+    &quot;junie.onboarding.icon.badge.shown&quot;: &quot;true&quot;,
+    &quot;last_opened_file_path&quot;: &quot;/home/govind/HOME_HDD/HomeServer/SOURCES/HSAppl/server&quot;,
+    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
+    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
+    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
+    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
+    &quot;to.speed.mode.migration.done&quot;: &quot;true&quot;,
+    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
+  }
+}</component>
   <component name="RecentsManager">
+    <key name="CopyFile.RECENT_KEYS">
+      <recent name="$PROJECT_DIR$/server/cloud" />
+      <recent name="$PROJECT_DIR$" />
+      <recent name="$PROJECT_DIR$/client" />
+      <recent name="$PROJECT_DIR$/server/categories" />
+      <recent name="$PROJECT_DIR$/client/src/js/components/filesview" />
+    </key>
     <key name="MoveFile.RECENT_KEYS">
+      <recent name="$PROJECT_DIR$/server" />
       <recent name="$PROJECT_DIR$/Docs" />
       <recent name="$PROJECT_DIR$/client/src/js/components/settings" />
       <recent name="$PROJECT_DIR$/server/cloud" />
       <recent name="$PROJECT_DIR$/server/categories" />
     </key>
-    <key name="CopyFile.RECENT_KEYS">
-      <recent name="$PROJECT_DIR$/client" />
-      <recent name="$PROJECT_DIR$/server/categories" />
-      <recent name="$PROJECT_DIR$/client/src/js/components/filesview" />
-      <recent name="$PROJECT_DIR$/client/src/js/components/settings" />
-      <recent name="$PROJECT_DIR$/server/cloud" />
-    </key>
   </component>
+<<<<<<< HEAD
   <component name="RunManager" selected="npm.start">
+=======
+  <component name="RunManager" selected="Node.js.quickstart.js">
+>>>>>>> 9f4c0a8 (new revamp)
     <configuration default="true" type="BashConfigurationType" factoryName="Bash">
       <option name="INTERPRETER_OPTIONS" value="" />
       <option name="INTERPRETER_PATH" value="/bin/bash" />
@@ -537,9 +599,12 @@
     <configuration name="quickstart.js" type="NodeJSConfigurationType" temporary="true" path-to-js-file="quickstart.js" working-dir="$PROJECT_DIR$/client">
       <method v="2" />
     </configuration>
+<<<<<<< HEAD
     <configuration name="routes.js" type="NodeJSConfigurationType" temporary="true" nameIsGenerated="true" path-to-js-file="$PROJECT_DIR$/client/src/js/config/routes.js" working-dir="$PROJECT_DIR$/client/src/js/config">
       <method v="2" />
     </configuration>
+=======
+>>>>>>> 9f4c0a8 (new revamp)
     <configuration default="true" type="js.build_tools.gulp">
       <node-interpreter>project</node-interpreter>
       <node-options />
@@ -549,6 +614,7 @@
       <envs />
       <method v="2" />
     </configuration>
+<<<<<<< HEAD
     <configuration name="start" type="js.build_tools.npm" temporary="true" nameIsGenerated="true">
       <package-json value="$PROJECT_DIR$/client/package.json" />
       <command value="run" />
@@ -559,6 +625,8 @@
       <envs />
       <method v="2" />
     </configuration>
+=======
+>>>>>>> 9f4c0a8 (new revamp)
     <configuration default="true" type="mocha-javascript-test-runner">
       <node-interpreter>project</node-interpreter>
       <node-options />
@@ -573,6 +641,7 @@
     </configuration>
     <list>
       <item itemvalue="Node.js.quickstart.js" />
+<<<<<<< HEAD
       <item itemvalue="Node.js.routes.js" />
       <item itemvalue="npm.start" />
     </list>
@@ -580,10 +649,25 @@
       <list>
         <item itemvalue="npm.start" />
         <item itemvalue="Node.js.routes.js" />
+=======
+    </list>
+    <recent_temporary>
+      <list>
+>>>>>>> 9f4c0a8 (new revamp)
         <item itemvalue="Node.js.quickstart.js" />
       </list>
     </recent_temporary>
   </component>
+<<<<<<< HEAD
+=======
+  <component name="SharedIndexes">
+    <attachedChunks>
+      <set>
+        <option value="bundled-js-predefined-d6986cc7102b-c7e53b3be11b-JavaScript-WS-253.28294.332" />
+      </set>
+    </attachedChunks>
+  </component>
+>>>>>>> 9f4c0a8 (new revamp)
   <component name="SpellCheckerSettings" RuntimeDictionaries="0" Folders="0" CustomDictionaries="0" DefaultDictionary="application-level" UseSingleDictionary="true" transferred="true" />
   <component name="SvnConfiguration">
     <configuration />
@@ -785,6 +869,7 @@
       <workItem from="1581941847117" duration="371000" />
       <workItem from="1584279351591" duration="624000" />
       <workItem from="1585456203275" duration="1273000" />
+<<<<<<< HEAD
       <workItem from="1587794905218" duration="8526000" />
       <workItem from="1587830504113" duration="944000" />
       <workItem from="1587882610401" duration="9484000" />
@@ -830,6 +915,18 @@
       <workItem from="1647226459572" duration="3857000" />
       <workItem from="1647569643735" duration="7421000" />
       <workItem from="1647665749406" duration="1699000" />
+=======
+      <workItem from="1587794905218" duration="8230000" />
+      <workItem from="1637737184560" duration="1096000" />
+      <workItem from="1643693169136" duration="858000" />
+      <workItem from="1643867574942" duration="539000" />
+      <workItem from="1646817958650" duration="4725000" />
+      <workItem from="1658924144832" duration="1728000" />
+      <workItem from="1659243565781" duration="170000" />
+      <workItem from="1766233279415" duration="9040000" />
+      <workItem from="1766288599978" duration="2485000" />
+      <workItem from="1766320589725" duration="69000" />
+>>>>>>> 9f4c0a8 (new revamp)
     </task>
     <servers />
   </component>
@@ -876,10 +973,13 @@
       <collection />
     </option>
   </component>
+<<<<<<< HEAD
   <component name="XSLT-Support.FileAssociations.UIState">
     <expand />
     <select />
   </component>
+=======
+>>>>>>> 9f4c0a8 (new revamp)
   <component name="editorHistoryManager">
     <entry file="file://$PROJECT_DIR$/server/settings/settings.js">
       <provider selected="true" editor-type-id="text-editor">
