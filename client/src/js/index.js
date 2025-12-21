@@ -1,7 +1,8 @@
 /**
  * Created by govind on 7/16/16.
  */
-// import '../scss/index.scss';
+// Import Fomantic UI CSS
+import 'fomantic-ui-css/semantic.min.css';
 
 import React from 'react';
 import { Provider } from 'react-redux';

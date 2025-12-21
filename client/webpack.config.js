@@ -26,6 +26,14 @@ module.exports = {
         test: /\.js$/,
         exclude: [/node_modules/, /semantic/],
         loader: "babel-loader"
+      },
+      {
+        test: /\.css$/,
+        use: ['style-loader', 'css-loader']
+      },
+      {
+        test: /\.(png|jpg|gif|svg|eot|ttf|woff|woff2)$/,
+        type: 'asset/resource'
       }
     ]
   },
