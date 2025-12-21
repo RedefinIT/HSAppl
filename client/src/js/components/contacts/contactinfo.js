@@ -260,9 +260,6 @@ class ContactInfo extends Component {
 
 };
 
-ContactInfo.contextTypes = {
-  store: PropTypes.object
-};
 
 ContactInfo.propTypes = {
   contactitem_ex: PropTypes.object,

@@ -83,12 +83,12 @@ class PhotoFrame extends Component {
   }
 
 
-  componentWillReceiveProps(nextProps) {
-    console.log("photoframe: componentWillReceiveProps: ", nextProps);
-    // if (nextProps.category && this.props.category !== nextProps.category) {
+  componentDidUpdate(prevProps) {
+    console.log("photoframe: componentDidUpdate: ", prevProps);
+    // if (this.props.category && prevProps.category !== this.props.category) {
     //   this.props.dispatch(indexUnload(this.props.index));
     //   this.props.dispatch(
-    //     indexLoad(nextProps.category, nextProps.index, this.props.selection));
+    //     indexLoad(this.props.category, this.props.index, this.props.selection));
     // }
 
   }
@@ -128,13 +128,13 @@ class PhotoFrame extends Component {
 
   }
 
-  // componentWillReceiveProps(nextProps) {
-  //   console.log("photoframe:componentWillReceiveProps...nextProps: ", nextProps);
+  // componentDidUpdate(prevProps) {
+  //   console.log("photoframe:componentDidUpdate...nextProps: ", prevProps);
   //
-  //   if (nextProps.category && this.props.category !== nextProps.category) {
+  //   if (this.props.category && prevProps.category !== this.props.category) {
   //     this.props.dispatch(itemUnload(this.props.index));
   //     this.props.dispatch(
-  //       itemLoad(nextProps.category, nextProps.index, this.props.selection));
+  //       itemLoad(this.props.category, this.props.index, this.props.selection));
   //   }
   //
   // },
@@ -266,9 +266,6 @@ class PhotoFrame extends Component {
 
 };
 
-PhotoFrame.contextTypes = {
-  store: PropTypes.object
-};
 
 // TODO: the variables photoitem, photoitem2 and photoitem1 needs to be reduced to one variable 4/22/2018
 PhotoFrame.propTypes = {

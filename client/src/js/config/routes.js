@@ -1,12 +1,9 @@
 /**
  * Created by govind on 7/16/16.
  */
-const React = require('react');
-import {BrowserRouter as Router, Route} from 'react-router-dom';
-// const ReactRouter = require('react-router-dom');
-// const Router = ReactRouter.Router;
-// const Route = ReactRouter.Route;
-// const IndexRoute = ReactRouter.IndexRoute;
+import React from 'react';
+import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+
 import Main from '../components/Main';
 import Travel from '../components/FolderView';
 import Assets from '../components/assets/assets';
@@ -31,53 +28,41 @@ import Settings from '../components/settings/settings';
 import CloudConnections from '../components/settings/cloudconnections';
 import Documents from '../components/documents/documents';
 import DocumentView from '../components/documents/documentview';
-
-
 import Items from '../components/items';
-import history from '../RouteHistory';
 
-// var routes = (
-//   <Router history={browserHistory}>
-//     <Route path='/' component={Main}>
-//       <IndexRoute component={Home} />
-//       <Route path='/photos' component={Photos} />
-//       <Route path='/photoframe' component={PhotoFrame} />
-//       <Route path='/contacts' component={Contacts} />
-//     </Route>
-//   </Router>
-// );
+// React Router v6: Routes component replaces Switch, element prop replaces component prop
 const routes = (
-  <Router history={history}>
-    <Route path={'/'} component={Main} >
-    {/*<IndexRoute component={Browse} />*/}
-    <Route path={'items'} component={Items} />
-    <Route path={'assets'} component={Documents} />
-    <Route path={'browse'} component={Browse} />
-    <Route path={'content'} component={Content} />
-    <Route path={'/photos/photoframe'} view="fullview" component={PhotoFrame} />
-    <Route path={'/photos'} component={Photos}/>
-    <Route path='audios' component={Audios} />
-    <Route path='videos' component={Videos} />
-    <Route path='contacts' component={Contacts} />
-    <Route path='contactinfo' component={ContactInfo} />
-    <Route path='financials' component={Accounts} />
-    <Route path='medical' component={Documents} />
-    <Route path='financialitem' component={FinancialItem} />
-    <Route path='digitallibrary' component={DigitalLibrary} />
-    <Route path='bookinfo' component={BookInfo} />
-    <Route path='documents' component={Documents} />
-    <Route path='documentview' component={DocumentView} />
-    <Route path='messages' component={Messages} />
-    <Route path='activity' component={Messages} />
-    <Route path='messageitem' component={MessageItem} />
-    <Route path='travel' component={Documents} />
-    <Route path='search' component={Search} />
-    <Route path='directories' component={Cards} />
-    <Route path='settings' component={Settings} />
-    <Route path='cloudconnections' component={CloudConnections} />
-    </Route>
+  <Router>
+    <Routes>
+      <Route path="/" element={<Main />}>
+        <Route path="items" element={<Items />} />
+        <Route path="assets" element={<Documents />} />
+        <Route path="browse" element={<Browse />} />
+        <Route path="content" element={<Content />} />
+        <Route path="photos/photoframe" element={<PhotoFrame />} />
+        <Route path="photos" element={<Photos />} />
+        <Route path="audios" element={<Audios />} />
+        <Route path="videos" element={<Videos />} />
+        <Route path="contacts" element={<Contacts />} />
+        <Route path="contactinfo" element={<ContactInfo />} />
+        <Route path="financials" element={<Accounts />} />
+        <Route path="medical" element={<Documents />} />
+        <Route path="financialitem" element={<FinancialItem />} />
+        <Route path="digitallibrary" element={<DigitalLibrary />} />
+        <Route path="bookinfo" element={<BookInfo />} />
+        <Route path="documents" element={<Documents />} />
+        <Route path="documentview" element={<DocumentView />} />
+        <Route path="messages" element={<Messages />} />
+        <Route path="activity" element={<Messages />} />
+        <Route path="messageitem" element={<MessageItem />} />
+        <Route path="travel" element={<Documents />} />
+        <Route path="search" element={<Search />} />
+        <Route path="directories" element={<Cards />} />
+        <Route path="settings" element={<Settings />} />
+        <Route path="cloudconnections" element={<CloudConnections />} />
+      </Route>
+    </Routes>
   </Router>
 );
 
 export default routes;
-// module.exports = routes;

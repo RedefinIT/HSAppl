@@ -5,7 +5,7 @@
 // (C) Copyright 2015-2016 Hewlett Packard Enterprise Development LP
 
 import { createStore, combineReducers, compose, applyMiddleware } from 'redux';
-import thunk from 'redux-thunk';
+import { thunk } from 'redux-thunk';
 // import DevTools from './DevTools';
 
 // TODO: fix webpack loader to allow import * from './reducers'

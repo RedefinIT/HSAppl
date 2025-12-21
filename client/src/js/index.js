@@ -7,18 +7,19 @@ import React from 'react';
 import { Provider } from 'react-redux';
 import routes from './config/routes';
 
-import ReactDOM from 'react-dom';
+import { createRoot } from 'react-dom/client';
 import configureStore from './store'
 
 const store = configureStore({});
 
 console.log("index.js..........");
 
-// ReactDOM.render(routes, document.getElementById('app'));
+// React 18: Use createRoot instead of ReactDOM.render
+const container = document.getElementById('app');
+const root = createRoot(container);
 
-ReactDOM.render(
+root.render(
   <Provider store={store}>
     {routes}
-  </Provider>,
-  document.getElementById('app')
+  </Provider>
 );

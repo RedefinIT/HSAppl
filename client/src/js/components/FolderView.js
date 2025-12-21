@@ -246,9 +246,6 @@ class FolderView extends Component{
 }
 
 
-FolderView.contextTypes = {
-  store: PropTypes.object
-};
 
 FolderView.propTypes = {
   type: PropTypes.string.isRequired,

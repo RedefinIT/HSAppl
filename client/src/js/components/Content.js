@@ -84,9 +84,6 @@ class Content extends Component{
 }
 
 
-Content.contextTypes = {
-  store: PropTypes.object
-};
 
 Content.propTypes = {
   type: PropTypes.string.isRequired,

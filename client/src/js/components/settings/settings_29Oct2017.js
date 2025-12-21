@@ -71,12 +71,12 @@ class Settings extends Component{
 
   }
 
-  componentWillReceiveProps(nextProps) {
-    console.log("componentWillReceiveProps: ", nextProps);
-    if (nextProps.category && this.props.category !== nextProps.category) {
+  componentDidUpdate(prevProps) {
+    console.log("componentDidUpdate: ", prevProps);
+    if (this.props.category && prevProps.category !== this.props.category) {
       this.props.dispatch(indexUnload(this.props.index));
       this.props.dispatch(
-        indexLoad(nextProps.category, nextProps.index, this.props.selection));
+        indexLoad(this.props.category, this.props.index, this.props.selection));
     }
 
   }
@@ -420,9 +420,6 @@ class Settings extends Component{
 // 4/e5Dgj2cKwlsEvk3wJ3wzpExPzLtnQh9V5bOf_03b9Cc
 // 4/yU4cQZTMnnMtetyFcIWNItG32eKxxxgXXX-Z4yyJJJo.4qHskT-UtugceFc0ZRONyF4z7U4UmAI
 
-Settings.contextTypes = {
-  store: PropTypes.object
-};
 
 Settings.propTypes = {
   type: PropTypes.string.isRequired,

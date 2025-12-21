@@ -53,12 +53,12 @@ class Messages extends Component{
 
   }
 
-  componentWillReceiveProps(nextProps) {
-    console.log("componentWillReceiveProps: ", nextProps);
-    if (nextProps.category && this.props.category !== nextProps.category) {
+  componentDidUpdate(prevProps) {
+    console.log("componentDidUpdate: ", prevProps);
+    if (this.props.category && prevProps.category !== this.props.category) {
       this.props.dispatch(indexUnload(this.props.index));
       this.props.dispatch(
-        indexLoad(nextProps.category, nextProps.index, this.props.selection));
+        indexLoad(this.props.category, this.props.index, this.props.selection));
     }
 
   }
@@ -118,9 +118,6 @@ class Messages extends Component{
   }
 }
 
-Messages.contextTypes = {
-  store: PropTypes.object
-};
 
 Messages.propTypes = {
   type: PropTypes.string.isRequired,

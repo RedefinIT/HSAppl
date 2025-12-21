@@ -10,6 +10,7 @@
 
 import React, {Component} from 'react';
 import PropTypes from 'prop-types';
+import { Outlet } from 'react-router-dom';
 
 import {indexNav} from '../actions/indexactions';
 import {connect} from "react-redux";
@@ -156,7 +157,7 @@ class Main extends Component {
               </div>
             </div>
               <div >
-                <div>{this.props.children} </div>
+                <div><Outlet /></div>
               </div>
             </div>
           </div>
@@ -167,10 +168,6 @@ class Main extends Component {
   }
 }
 
-
-Main.contextTypes = {
-  store: PropTypes.object
-};
 
 Main.propTypes = {
   type: PropTypes.string.isRequired,

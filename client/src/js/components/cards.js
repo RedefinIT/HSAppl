@@ -116,12 +116,12 @@ class Cards extends Component {
   componentDidMount() {
 
   }
-  componentWillReceiveProps(nextProps) {
-    console.log("Cards: componentWillReceiveProps: ", nextProps);
-    if (nextProps.category && this.props.category !== nextProps.category) {
+  componentDidUpdate(prevProps) {
+    console.log("Cards: componentDidUpdate: ", prevProps);
+    if (this.props.category && prevProps.category !== this.props.category) {
       this.props.dispatch(indexUnload(this.props.index));
       this.props.dispatch(
-        indexLoad(nextProps.category, nextProps.index, this.props.selection));
+        indexLoad(this.props.category, this.props.index, this.props.selection));
     }
 
   }
@@ -226,9 +226,6 @@ class Cards extends Component {
 
 };
 
-Cards.contextTypes = {
-  store: PropTypes.object
-};
 
 Cards.propTypes = {
   index: PropTypes.shape({

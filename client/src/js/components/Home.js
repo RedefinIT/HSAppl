@@ -86,9 +86,6 @@ class Home extends Component{
 }
 
 
-Home.contextTypes = {
-  store: PropTypes.object
-};
 
 Home.propTypes = {
   type: PropTypes.string.isRequired,

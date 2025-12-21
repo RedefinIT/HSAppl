@@ -133,9 +133,6 @@ class Browse extends Component {
 
 }
 
-Browse.contextTypes = {
-  store: PropTypes.object
-};
 
 Browse.propTypes = {
   browseitem1: PropTypes.shape({

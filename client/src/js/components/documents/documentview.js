@@ -136,10 +136,10 @@ class DocumentView extends Component {
   // componentWillReceiveProps(nextProps) {
   //   console.log("photoframe:componentWillReceiveProps...nextProps: ", nextProps);
   //
-  //   if (nextProps.category && this.props.category !== nextProps.category) {
+  //   if (this.props.category && this.props.category !== this.props.category) {
   //     this.props.dispatch(itemUnload(this.props.index));
   //     this.props.dispatch(
-  //       itemLoad(nextProps.category, nextProps.index, this.props.selection));
+  //       itemLoad(this.props.category, this.props.index, this.props.selection));
   //   }
   //
   // },
@@ -254,9 +254,6 @@ class DocumentView extends Component {
 
 };
 
-DocumentView.contextTypes = {
-  store: PropTypes.object
-};
 
 DocumentView.propTypes = {
   bookinfo1: PropTypes.shape({

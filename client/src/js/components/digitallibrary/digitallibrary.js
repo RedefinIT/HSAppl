@@ -91,12 +91,12 @@ class DigitalLibrary extends Component{
 
   }
 
-  componentWillReceiveProps(nextProps) {
-    console.log("componentWillReceiveProps: ", nextProps);
-    if (nextProps.category && this.props.category !== nextProps.category) {
+  componentDidUpdate(prevProps) {
+    console.log("componentDidUpdate: ", prevProps);
+    if (this.props.category && prevProps.category !== this.props.category) {
       this.props.dispatch(documentsUnLoad(this.props.documents));
       this.props.dispatch(
-        documentsLoad(nextProps.category, nextProps.index, this.props.selection));
+        documentsLoad(this.props.category, this.props.index, this.props.selection));
     }
   }
 
@@ -198,9 +198,6 @@ class DigitalLibrary extends Component{
   }
 }
 
-DigitalLibrary.contextTypes = {
-  store: PropTypes.object
-};
 
 DigitalLibrary.propTypes = {
   type: PropTypes.string.isRequired,
