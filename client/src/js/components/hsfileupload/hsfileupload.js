@@ -1,27 +1,38 @@
-import React, {Component} from "react";
+import React, { Component } from "react";
+import PropTypes from 'prop-types';
+import { fileServerBaseURL } from '../../Api';
 
 /**
+ * HSFileUpload Component
+ * File upload component using react-fileupload library
  * Created by govind on 7/23/16.
+ * Updated for React 18 compatibility
  */
 
-const FileUpload = require('react-fileupload');
-import {fileServerBaseURL} from '../../Api';
-
-class HSFileUpload extends Component{
+class HSFileUpload extends Component {
 
   static defaultProps = {
-    text: 'Welcome home from props!'
+    caption: 'Upload Files',
+    tag: 'generic',
+    context: {}
+  }
+
+  static propTypes = {
+    caption: PropTypes.string,
+    tag: PropTypes.string,
+    context: PropTypes.object
   }
 
   constructor(props) {
     super(props);
 
-    console.log("HSFileUpload constructor: ", this.props.caption);
-    console.log("HSFileUpload constructor: ", this.props.context);
+    console.log("HSFileUpload constructor");
+    console.log("  caption:", this.props.caption);
+    console.log("  tag:", this.props.tag);
+    console.log("  context:", this.props.context);
 
-    const baseUrl = fileServerBaseURL() + 'upload';
-
-    console.log("HSFileUpload baseURL: ", baseUrl);
+    // Create ref for the upload button
+    this.uploadButtonRef = React.createRef();
 
     // Bind methods
     this.uploadProgress = this.uploadProgress.bind(this);
@@ -30,96 +41,102 @@ class HSFileUpload extends Component{
     this.uploadFail = this.uploadFail.bind(this);
     this._beforeUpload = this._beforeUpload.bind(this);
 
+    // Initialize state with upload options
+    const baseUrl = fileServerBaseURL() + 'upload';
+    const contextString = this.props.context ? JSON.stringify(this.props.context) : '{}';
+
+    console.log("  baseURL:", baseUrl);
+
     this.state = {
       options: {
         baseUrl: baseUrl,
-        param:{
-          fid:0,
-          context: JSON.stringify(this.props.context)
+        param: {
+          fid: 0,
+          context: contextString
         },
         chooseAndUpload: true,
-        fileFieldName : 'file',
-        paramAddToField : {context: JSON.stringify(this.props.context)},
+        fileFieldName: 'file',
+        paramAddToField: {
+          context: contextString
+        },
         beforeUpload: this._beforeUpload,
         uploading: this.uploadProgress,
         uploadSuccess: this.uploadSuccess,
         uploadError: this.uploadError,
         uploadFail: this.uploadFail,
-        multiple:true
+        multiple: true
       }
     };
   }
 
-  uploadProgress (progress){
-    console.log('loading...',progress);
+  uploadProgress(progress) {
+    console.log('HSFileUpload: Upload progress...', progress);
   }
 
-  uploadSuccess (resp){
-    console.log('upload success: ', resp);
+  uploadSuccess(resp) {
+    console.log('HSFileUpload: Upload success:', resp);
+    // You can dispatch a Redux action here or update parent component
   }
-  uploadError (err){
-    console.log('uploadError: ', err)
-    console.log('uploadError: ', err.message)
-  }
-  uploadFail (resp){
-    console.log('uploadFail: ', resp)
 
+  uploadError(err) {
+    console.error('HSFileUpload: Upload error:', err);
+    if (err && err.message) {
+      console.error('  Error message:', err.message);
+    }
+  }
+
+  uploadFail(resp) {
+    console.error('HSFileUpload: Upload failed:', resp);
   }
 
   _beforeUpload(files, mill) {
+    console.log("HSFileUpload: Before upload");
+    console.log("  Files:", files);
 
-    console.log("HSFileUpload beforeUpload, ", this.state.options);
+    // Add validation logic here if needed
+    // For example, check file size, type, etc.
+
     return true;
-
-    //console.log(mill);
-    //console.log(files);
-    //console.log(files[0]);
-    //console.log(typeof files);
-    //if(typeof files === string) {
-    //  console.log("returning true1");
-    //  return true;
-    //}
-    //if(files[0].size<1024*1024*20){
-    //  files[0].mill = mill;
-    //  console.log("returning true");
-    //  return true;
-    //}
-    //console.log("returning false");
-    //return false;
   }
 
-  /*
-   * This function will be called right after the component mounting on DOM
-   * */
-  componentDidMount () {
-    console.log("HSFileUpload componentDidMount: ");
+  componentDidMount() {
+    console.log("HSFileUpload: Component mounted");
   }
 
-
-  componentWillUnmount () {
-
+  componentWillUnmount() {
+    console.log("HSFileUpload: Component will unmount");
   }
 
-  render () {
+  render() {
+    console.log("HSFileUpload: Rendering with caption:", this.props.caption);
 
-    // console.log("HSFileUpload render: ", this.props);
-    console.log("HSFileUpload render: ", this.props.caption);
-    // console.log("HSFileUpload render this.state.options: ", this.state.options);
+    // Lazy load FileUpload to avoid blocking initial render
+    let FileUpload;
+    try {
+      FileUpload = require('react-fileupload');
+    } catch (error) {
+      console.error("HSFileUpload: Failed to load react-fileupload:", error);
+      // Fallback UI if FileUpload library fails to load
+      return (
+        <div className="large ui icon button disabled">
+          <i className="upload icon"></i>
+          {this.props.caption}
+        </div>
+      );
+    }
 
     return (
       <FileUpload options={this.state.options}>
-        <div className="large ui icon button" ref="chooseAndUpload"><i className="upload icon"></i>{this.props.caption}</div>
+        <div
+          className="large ui icon button"
+          ref={this.uploadButtonRef}
+        >
+          <i className="upload icon"></i>
+          {this.props.caption}
+        </div>
       </FileUpload>
     );
-    //return (
-    //  <FileUploadProgress key='ex1' url='http://localhost:3000/api/upload'
-    //                      onProgress={(e, request, progress) => {console.log('progress', e, request, progress);}}
-    //                      onLoad={ (e, request) => {console.log('load', e, request);}}
-    //                      onError={ (e, request) => {console.log('error', e, request);}}
-    //                      onAbort={ (e, request) => {console.log('abort', e, request);}}
-    //  />
-    //);
   }
-};
+}
 
 export default HSFileUpload;
