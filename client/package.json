@@ -21,7 +21,7 @@
     "gulp": "^4.0.2",
     "html-webpack-plugin": "^5.5.0",
     "json-loader": "^0.5.7",
-    "webpack": "^5.68.0",
+    "webpack": "^5.104.1",
     "webpack-cli": "^4.9.2",
     "webpack-dev-server": "^4.7.4",
     "webpack-hot-middleware": "^2.25.1"
